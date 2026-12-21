@@ -18,7 +18,14 @@ jobs:
         with:
           repository: Vortianski/VortyLib
           ref: 1.21.1
-          path: vortylib-template-1.21.1
+          path: vortylib-1.21.1
+
+      - name: Checkout Guided
+        uses: actions/checkout@v4
+        with:
+          repository: Vortianski/Guided
+          ref: 1.21.1
+          path: guided-1.21.1
 
       - name: Setup JDK 21
         uses: actions/setup-java@v4
@@ -34,5 +41,6 @@ jobs:
 
       - name: Build with Gradle
         env:
-          VORTYLIB_PATH: vortylib-template-1.21.1
+          VORTYLIB_PATH: vortylib-1.21.1
+          GUIDED_PATH: guided-1.21.1
         run: ./gradlew build
