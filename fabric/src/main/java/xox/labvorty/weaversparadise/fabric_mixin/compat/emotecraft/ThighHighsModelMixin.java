@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xox.labvorty.weaversparadise.fabric.compat.emotecraft.BendContext;
 import xox.labvorty.weaversparadise.data.model.ThighHighsModel;
+import xox.labvorty.weaversparadise.fabric.compat.emotecraft.BendContext;
 
 @Mixin(value = ThighHighsModel.class, remap = false)
 public class ThighHighsModelMixin {

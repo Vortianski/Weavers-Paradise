@@ -10,11 +10,7 @@ import xox.labvorty.vortylib.VortyLib;
 import xox.labvorty.weaversparadise.data.network.OpenUpperWearPacket;
 import xox.labvorty.weaversparadise.data.network.PlushieSkinPacket;
 import xox.labvorty.weaversparadise.data.network.TrinketSoundPacket;
-import xox.labvorty.weaversparadise.data.registries.initializers.BuiltInClothcraftingModifiers;
-import xox.labvorty.weaversparadise.data.registries.initializers.BuiltInDyeTypes;
-import xox.labvorty.weaversparadise.data.registries.initializers.BuiltInModels;
-import xox.labvorty.weaversparadise.data.registries.initializers.BuiltInStencils;
-import xox.labvorty.weaversparadise.data.registries.initializers.BuiltInTextures;
+import xox.labvorty.weaversparadise.data.registries.initializers.*;
 import xox.labvorty.weaversparadise.neoforge.data.network.ClothcraftingNetworkPacket;
 
 @EventBusSubscriber

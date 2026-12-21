@@ -10,12 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import top.theillusivec4.curios.api.SlotContext;
 import xox.labvorty.weaversparadise.neoforge.compat.epic_fight.EpicFightClothingRenderer;
-import xox.labvorty.weaversparadise.renderers.curio.ClothingCurioRenderer;
-import xox.labvorty.weaversparadise.renderers.curio.HandWarmersCurioRenderer;
-import xox.labvorty.weaversparadise.renderers.curio.PantsCurioRenderer;
-import xox.labvorty.weaversparadise.renderers.curio.SkirtCurioRenderer;
-import xox.labvorty.weaversparadise.renderers.curio.ThighHighsCurioRenderer;
-import xox.labvorty.weaversparadise.renderers.curio.UpperwearCurioRenderer;
+import xox.labvorty.weaversparadise.renderers.curio.*;
 
 @Mixin(value = {
         ClothingCurioRenderer.class,

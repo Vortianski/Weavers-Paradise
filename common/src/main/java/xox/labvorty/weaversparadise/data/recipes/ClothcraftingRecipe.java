@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseRecipes;
+
 import java.util.List;
 import java.util.Optional;
 

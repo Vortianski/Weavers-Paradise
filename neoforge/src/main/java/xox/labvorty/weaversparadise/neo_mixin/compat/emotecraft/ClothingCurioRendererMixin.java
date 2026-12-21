@@ -6,11 +6,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.kosmx.playerAnim.core.util.Pair;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import xox.labvorty.weaversparadise.neoforge.compat.emotecraft.BendContext;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
 import top.theillusivec4.curios.api.SlotContext;
+import xox.labvorty.weaversparadise.neoforge.compat.emotecraft.BendContext;
 import xox.labvorty.weaversparadise.renderers.curio.ClothingCurioRenderer;
 
 @Mixin(value = ClothingCurioRenderer.class, remap = false)

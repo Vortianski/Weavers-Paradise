@@ -8,8 +8,8 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import xox.labvorty.weaversparadise.neoforge.compat.emotecraft.BendContext;
 import xox.labvorty.weaversparadise.items.clothing.misc.LeatherGlovesItem;
+import xox.labvorty.weaversparadise.neoforge.compat.emotecraft.BendContext;
 import xox.labvorty.weaversparadise.renderers.model.WornClothingRenderer;
 
 @Mixin(value = WornClothingRenderer.class, remap = false)

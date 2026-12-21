@@ -26,19 +26,7 @@ import xox.labvorty.weaversparadise.data.registries.initializers.BuiltInStencils
 import xox.labvorty.weaversparadise.fabric.compat.punchy.PunchyClothingCompat;
 import xox.labvorty.weaversparadise.fabric.data.config.CommonConfigFabric;
 import xox.labvorty.weaversparadise.fabric.data.fabric_network.ClothcraftingNetworkPacket;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseAttachments;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseBlockEntities;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseBlocks;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseCreativeModeTabs;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseDataComponents;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseEntities;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseItems;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseLoot;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseMenus;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadisePlantRegistration;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseRecipes;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseSoundEvents;
-import xox.labvorty.weaversparadise.fabric.init.WeaversParadiseTrades;
+import xox.labvorty.weaversparadise.fabric.init.*;
 import xox.labvorty.weaversparadise.utilities.EquipmentItems;
 import xox.labvorty.weaversparadise.utilities.TrinketUtilities;
 

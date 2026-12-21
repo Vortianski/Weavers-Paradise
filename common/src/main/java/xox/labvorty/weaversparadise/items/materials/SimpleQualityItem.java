@@ -6,9 +6,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
 import xox.labvorty.weaversparadise.data.components.ClothingDataMigration;
 import xox.labvorty.weaversparadise.data.tooltip_components.QualityTooltipComponent;
-import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
 
 import java.util.Optional;
 

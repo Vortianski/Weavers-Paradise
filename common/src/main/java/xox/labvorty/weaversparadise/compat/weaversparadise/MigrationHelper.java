@@ -25,11 +25,12 @@ public class MigrationHelper {
     }
 
     static {
-        // Shirts
+        // Upperwear
         addAlias("shirt_cotton", "cotton_shirt");
         addAlias("shirt_silk", "silk_shirt");
         addAlias("long_sleeve_cotton", "cotton_long_sleeve");
         addAlias("sweater_wool", "sweater");
+        addAlias("t_shirt", "cotton_t_shirt");
 
         // Hand Warmers
         addAlias("hand_warmers_cotton", "cotton_hand_warmers");
@@ -47,9 +48,18 @@ public class MigrationHelper {
         addAlias("pants_wool", "wool_pants");
         addAlias("pants_jeans", "denim_pants");
 
+        // Skirts
+        addAlias("skirt_cotton", "cotton_skirt");
+
         // Materials
         addAlias("jeans_cloth", "denim_cloth");
         addAlias("jeans_spool", "denim_spool");
         addAlias("jeans_pant_leg", "denim_pant_leg");
+
+        // Instruments
+        addAlias("needle_with_thread", "threaded_needle");
+
+        // Food
+        addAlias("kozinaki", "gozinaki");
     }
 }

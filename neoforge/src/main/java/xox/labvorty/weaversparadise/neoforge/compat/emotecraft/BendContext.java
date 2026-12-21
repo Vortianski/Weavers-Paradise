@@ -15,11 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import xox.labvorty.weaversparadise.items.clothing.misc.LeatherGlovesItem;
-import xox.labvorty.weaversparadise.items.defined.HandWarmers;
-import xox.labvorty.weaversparadise.items.defined.Pants;
-import xox.labvorty.weaversparadise.items.defined.Skirt;
-import xox.labvorty.weaversparadise.items.defined.ThighHighs;
-import xox.labvorty.weaversparadise.items.defined.Upperwear;
+import xox.labvorty.weaversparadise.items.defined.*;
 
 import java.util.Collections;
 import java.util.Set;

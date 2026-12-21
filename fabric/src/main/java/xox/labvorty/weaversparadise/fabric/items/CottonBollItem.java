@@ -3,7 +3,6 @@ package xox.labvorty.weaversparadise.fabric.items;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.NotNull;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseItems;
 
 public class CottonBollItem extends Item {

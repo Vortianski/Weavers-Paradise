@@ -446,6 +446,9 @@
   "weaversparadise.minigame.right": "Тканеделие: вправо",
   "weaversparadise.minigame.up": "Тканеделие: вверх",
 
+  "weaversparadise.tooltip.applicable_to": "Можно применить к:",
+  "weaversparadise.tooltip.page": "Страница %s/%s",
+
   "jei.weaversparadise.clothcrafting": "Тканеделие",
   "jei.weaversparadise.spinning_jenny": "Прялка Дженни",
 

@@ -12,7 +12,6 @@ import org.joml.Vector3f;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.ICurioRenderer;
 import xox.labvorty.weaversparadise.data.model.SkirtModel;
-import xox.labvorty.weaversparadise.items.defined.Pants;
 import xox.labvorty.weaversparadise.items.defined.Skirt;
 import xox.labvorty.weaversparadise.renderers.model.SkirtModelRenderer;
 import xox.labvorty.weaversparadise.renderers.utilities.RenderingData;

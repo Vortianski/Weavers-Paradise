@@ -8,8 +8,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import org.jetbrains.annotations.NotNull;
-import xox.labvorty.weaversparadise.neoforge.init.WeaversParadiseDataComponents;
 import xox.labvorty.weaversparadise.mixin_helpers.ShapedRecipeAccessor;
+import xox.labvorty.weaversparadise.neoforge.init.WeaversParadiseDataComponents;
 
 public class QualityResultRecipe extends ShapedRecipe {
     final ItemStack result;

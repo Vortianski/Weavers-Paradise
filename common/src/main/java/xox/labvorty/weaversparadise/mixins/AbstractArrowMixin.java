@@ -13,7 +13,7 @@ import xox.labvorty.weaversparadise.cinit.WeaversParadiseEnchantments;
 import xox.labvorty.weaversparadise.data.enchantment.ClothingEnchantmentEffects;
 
 @Mixin(AbstractArrow.class)
-public abstract class AbstractArrowEnchantmentMixin {
+public abstract class AbstractArrowMixin {
     @Inject(method = "onHitEntity", at = @At("HEAD"), cancellable = true)
     private void weaversparadise$deflectArrow(EntityHitResult hit, CallbackInfo ci) {
         if (!(hit.getEntity() instanceof Player player) || player.level().isClientSide) return;

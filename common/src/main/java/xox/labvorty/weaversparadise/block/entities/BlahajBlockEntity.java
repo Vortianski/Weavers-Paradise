@@ -1,12 +1,10 @@
 package xox.labvorty.weaversparadise.block.entities;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.component.DataComponentType;
-import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
-import xox.labvorty.weaversparadise.cinit.WeaversParadiseItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.Packet;
@@ -17,6 +15,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseBlockEntities;
+import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
+import xox.labvorty.weaversparadise.cinit.WeaversParadiseItems;
 
 public class BlahajBlockEntity extends BlockEntity {
     private ItemStack itemStack = ItemStack.EMPTY;

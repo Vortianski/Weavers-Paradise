@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import xox.labvorty.weaversparadise.data.enchantment.ClothingEnchantmentEffects;
 
 @Mixin(ServerPlayer.class)
-public abstract class ServerPlayerEnchantmentMixin {
+public abstract class ServerPlayerMixin {
     @WrapMethod(method = "checkMovementStatistics")
     private void weaversparadise$enduranceMovement(double x, double y, double z, Operation<Void> original) {
         ClothingEnchantmentEffects.duringMovement((ServerPlayer) (Object) this, () -> original.call(x, y, z));

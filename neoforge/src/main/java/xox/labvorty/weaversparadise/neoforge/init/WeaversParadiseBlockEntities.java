@@ -1,18 +1,12 @@
 package xox.labvorty.weaversparadise.neoforge.init;
 
-import xox.labvorty.weaversparadise.block.entities.SpinningJennyBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.DyemakingBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.DyeingBarrelBlockEntity;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import xox.labvorty.weaversparadise.block.entities.PlushieBlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
-import xox.labvorty.weaversparadise.block.entities.BlahajBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.ClothcraftingBlockEntity;
+import xox.labvorty.weaversparadise.block.entities.*;
 
 public class WeaversParadiseBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, WeaversParadiseMod.MOD_ID);

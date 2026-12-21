@@ -17,21 +17,26 @@ import xox.labvorty.weaversparadise.items.clothing.thigh_highs.WoolThighHighsIte
 @Mixin(targets = "net.minecraft.world.level.block.entity.SculkSensorBlockEntity$VibrationUser")
 public abstract class SculkSensorEnchantmentMixin {
     @Inject(method = "canReceiveVibration", at = @At("HEAD"), cancellable = true)
-    private void weaversparadise$soundMuffler(ServerLevel level, BlockPos pos, Holder<GameEvent> event,
-                                              GameEvent.Context context, CallbackInfoReturnable<Boolean> cir) {
+    private void weaversparadise$soundMuffler(
+            ServerLevel level,
+            BlockPos pos,
+            Holder<GameEvent> event,
+            GameEvent.Context context,
+            CallbackInfoReturnable<Boolean> cir
+    ) {
         if (!(context.sourceEntity() instanceof Player player)) return;
 
-        if ((event.is(GameEvent.STEP.key()) || event.is(GameEvent.HIT_GROUND.key()))
-                && ClothingEnchantmentEffects.level(player, WeaversParadiseEnchantments.SOUND_MUFFLER,
-                stack -> stack.getItem() instanceof WoolThighHighsItem) > 0) {
+        if ((event.is(GameEvent.STEP.key()) || event.is(GameEvent.HIT_GROUND.key())) && ClothingEnchantmentEffects.level(player, WeaversParadiseEnchantments.SOUND_MUFFLER, stack -> stack.getItem() instanceof WoolThighHighsItem) > 0) {
             cir.setReturnValue(false);
         }
 
-        if ((event.is(GameEvent.BLOCK_PLACE.key()) || event.is(GameEvent.BLOCK_DESTROY.key())
-                || event.is(GameEvent.BLOCK_ACTIVATE.key()) || event.is(GameEvent.BLOCK_DEACTIVATE.key())
+        if ((event.is(GameEvent.BLOCK_PLACE.key())
+                || event.is(GameEvent.BLOCK_DESTROY.key())
+                || event.is(GameEvent.BLOCK_ACTIVATE.key())
+                || event.is(GameEvent.BLOCK_DEACTIVATE.key())
                 || event.is(GameEvent.BLOCK_CHANGE.key()))
-                && ClothingEnchantmentEffects.level(player, WeaversParadiseEnchantments.SOUND_MUFFLER,
-                stack -> stack.getItem() instanceof WoolHandWarmersItem) > 0) {
+                && ClothingEnchantmentEffects.level(player, WeaversParadiseEnchantments.SOUND_MUFFLER, stack -> stack.getItem() instanceof WoolHandWarmersItem) > 0
+        ) {
             cir.setReturnValue(false);
         }
     }

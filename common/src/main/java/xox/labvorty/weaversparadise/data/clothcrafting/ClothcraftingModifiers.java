@@ -2,6 +2,7 @@ package xox.labvorty.weaversparadise.data.clothcrafting;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
 import java.util.IdentityHashMap;
 import java.util.Map;
 

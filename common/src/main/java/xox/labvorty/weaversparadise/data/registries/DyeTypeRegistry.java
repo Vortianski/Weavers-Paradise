@@ -4,11 +4,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import xox.labvorty.weaversparadise.data.registries.utilities.DyeData;
-import xox.labvorty.weaversparadise.data.registries.utilities.DyeDataColor;
-import xox.labvorty.weaversparadise.data.registries.utilities.DyeIcon;
-import xox.labvorty.weaversparadise.data.registries.utilities.DyeType;
-import xox.labvorty.weaversparadise.data.registries.utilities.RenderData;
+import xox.labvorty.weaversparadise.data.registries.utilities.*;
 
 import java.util.HashMap;
 import java.util.Map;

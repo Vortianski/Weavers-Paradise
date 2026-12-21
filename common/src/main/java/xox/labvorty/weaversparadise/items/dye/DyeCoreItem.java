@@ -1,17 +1,17 @@
 package xox.labvorty.weaversparadise.items.dye;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
-import xox.labvorty.weaversparadise.data.components.DyeDataMigration;
-
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
+import xox.labvorty.weaversparadise.data.components.DyeDataMigration;
 import xox.labvorty.weaversparadise.data.components.DyeItemData;
 import xox.labvorty.weaversparadise.data.tooltip_components.DyeTooltipComponent;
+
 import java.util.Optional;
 
 public class DyeCoreItem extends Item {

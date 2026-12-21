@@ -5,13 +5,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import xox.labvorty.weaversparadise.block.entities.PlushieBlockEntity;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
-import xox.labvorty.weaversparadise.block.entities.BlahajBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.ClothcraftingBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.DyeingBarrelBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.DyemakingBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.SpinningJennyBlockEntity;
+import xox.labvorty.weaversparadise.block.entities.*;
 
 public class WeaversParadiseBlockEntities {
     public static final BlockEntityType<PlushieBlockEntity> PLUSHIE = register("plushie", BlockEntityType.Builder.of(PlushieBlockEntity::new, WeaversParadiseBlocks.PLUSHIE));

@@ -4,24 +4,12 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
-import xox.labvorty.weaversparadise.block.PlushieBlock;
-import net.minecraft.world.level.material.MapColor;
-import xox.labvorty.weaversparadise.block.CottonBush;
-import xox.labvorty.weaversparadise.block.WildCottonPlant;
-import xox.labvorty.weaversparadise.block.ChromaticBloom;
-import xox.labvorty.weaversparadise.block.ChromaFlowerBlock;
-import xox.labvorty.weaversparadise.block.CeilingPlantBlock;
-import xox.labvorty.weaversparadise.block.StarbloomBlock;
-
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
-import xox.labvorty.weaversparadise.block.BlahajBlock;
-import xox.labvorty.weaversparadise.block.ClothcraftingBlock;
-import xox.labvorty.weaversparadise.block.DyeingBarrelBlock;
-import xox.labvorty.weaversparadise.block.DyemakingBlock;
-import xox.labvorty.weaversparadise.block.SpinningJennyBlock;
+import xox.labvorty.weaversparadise.block.*;
 
 public class WeaversParadiseBlocks {
     public static Block BLAHAJ = register(

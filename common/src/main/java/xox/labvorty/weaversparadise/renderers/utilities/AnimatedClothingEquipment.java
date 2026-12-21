@@ -5,11 +5,7 @@ import net.minecraft.world.item.ItemStack;
 import xox.labvorty.weaversparadise.renderers.model.WornClothingRenderer;
 import xox.labvorty.weaversparadise.utilities.EquipmentItems;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public final class AnimatedClothingEquipment {
     public static List<ItemStack> collect(LivingEntity entity, boolean armsOnly) {

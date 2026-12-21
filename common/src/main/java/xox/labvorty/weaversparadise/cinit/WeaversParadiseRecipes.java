@@ -1,10 +1,9 @@
 package xox.labvorty.weaversparadise.cinit;
 
-import xox.labvorty.weaversparadise.data.recipes.SpinningJennyRecipe;
-
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import xox.labvorty.weaversparadise.data.recipes.ClothcraftingRecipe;
+import xox.labvorty.weaversparadise.data.recipes.SpinningJennyRecipe;
 
 import java.util.function.Supplier;
 

@@ -12,10 +12,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 import oshi.util.tuples.Pair;
-import xox.labvorty.weaversparadise.data.registries.DyeTypeRegistry;
 import xox.labvorty.weaversparadise.data.listeners.SculkPulse;
+import xox.labvorty.weaversparadise.data.registries.DyeTypeRegistry;
 import xox.labvorty.weaversparadise.data.registries.utilities.DyeType;
 import xox.labvorty.weaversparadise.data.registries.utilities.RenderData;
 

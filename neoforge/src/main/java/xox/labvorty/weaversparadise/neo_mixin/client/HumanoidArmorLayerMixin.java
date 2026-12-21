@@ -19,9 +19,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xox.labvorty.vortylib.utilities.VortyLibCurioUtilities;
-import xox.labvorty.weaversparadise.neoforge.data.config.ClientConfig;
 import xox.labvorty.weaversparadise.data.registries.ModelCache;
 import xox.labvorty.weaversparadise.items.defined.ModelReplacer;
+import xox.labvorty.weaversparadise.neoforge.data.config.ClientConfig;
 
 @Mixin(HumanoidArmorLayer.class)
 public class HumanoidArmorLayerMixin<T extends LivingEntity, M extends HumanoidModel<T>, A extends HumanoidModel<T>> {

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xox.labvorty.weaversparadise.data.enchantment.ClothingEnchantmentEffects;
 
 @Mixin(Item.class)
-public abstract class ItemEnchantabilityMixin {
+public abstract class ItemMixin {
     @Inject(method = "isEnchantable", at = @At("HEAD"), cancellable = true)
     private void weaversparadise$allowClothingEnchantments(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (stack.is(ClothingEnchantmentEffects.ENCHANTABLE_CLOTHING)) {

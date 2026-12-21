@@ -446,6 +446,9 @@
   "weaversparadise.minigame.right": "Ткацтво: праворуч",
   "weaversparadise.minigame.up": "Ткацтво: вгору",
 
+  "weaversparadise.tooltip.applicable_to": "Може бути застосовано до:",
+  "weaversparadise.tooltip.page": "Сторінка %s/%s",
+
   "jei.weaversparadise.clothcrafting": "Ткацтво",
   "jei.weaversparadise.spinning_jenny": "Прядка Дженні",
 

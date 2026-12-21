@@ -9,9 +9,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
-import xox.labvorty.weaversparadise.neoforge.utilities.NonConflictMapping;
 import xox.labvorty.weaversparadise.data.network.OpenUpperWearPacket;
 import xox.labvorty.weaversparadise.data.network.TrinketSoundPacket;
+import xox.labvorty.weaversparadise.neoforge.utilities.NonConflictMapping;
 
 @EventBusSubscriber(value = Dist.CLIENT)
 public class WeaversParadiseKeyMappings {

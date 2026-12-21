@@ -446,6 +446,9 @@
   "weaversparadise.minigame.right": "Clothcrafting: Right",
   "weaversparadise.minigame.up": "Clothcrafting: Up",
 
+  "weaversparadise.tooltip.applicable_to": "Can be applied to:",
+  "weaversparadise.tooltip.page": "Page %s/%s",
+
   "jei.weaversparadise.clothcrafting": "Clothcrafting",
   "jei.weaversparadise.spinning_jenny": "Spinning Jenny",
 

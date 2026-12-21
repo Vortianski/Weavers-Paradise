@@ -11,9 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import org.joml.Vector3f;
 import xox.labvorty.weaversparadise.data.model.ThighHighsModel;
 import xox.labvorty.weaversparadise.items.defined.HandWarmers;
-import xox.labvorty.weaversparadise.items.defined.ThighHighs;
 import xox.labvorty.weaversparadise.renderers.model.HandWarmersModelRenderer;
-import xox.labvorty.weaversparadise.renderers.model.ThighHighsModelRenderer;
 import xox.labvorty.weaversparadise.renderers.utilities.RenderingData;
 
 public class HandWarmersBEWLR extends BlockEntityWithoutLevelRenderer {

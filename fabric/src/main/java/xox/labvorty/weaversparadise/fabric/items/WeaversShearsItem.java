@@ -2,7 +2,6 @@ package xox.labvorty.weaversparadise.fabric.items;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.NotNull;
 
 public class WeaversShearsItem extends Item {
     public WeaversShearsItem() {

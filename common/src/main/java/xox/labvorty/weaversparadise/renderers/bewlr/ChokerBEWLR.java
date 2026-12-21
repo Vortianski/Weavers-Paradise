@@ -10,11 +10,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Vector3f;
 import xox.labvorty.weaversparadise.data.model.ChokerModel;
-import xox.labvorty.weaversparadise.data.model.ThighHighsModel;
 import xox.labvorty.weaversparadise.items.clothing.misc.ChokerItem;
-import xox.labvorty.weaversparadise.items.defined.ThighHighs;
 import xox.labvorty.weaversparadise.renderers.model.ChokerModelRenderer;
-import xox.labvorty.weaversparadise.renderers.model.ThighHighsModelRenderer;
 import xox.labvorty.weaversparadise.renderers.utilities.RenderingData;
 
 public class ChokerBEWLR extends BlockEntityWithoutLevelRenderer {

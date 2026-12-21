@@ -1,19 +1,14 @@
 package xox.labvorty.weaversparadise.neoforge.init;
 
-import net.minecraft.world.flag.FeatureFlags;
-import xox.labvorty.weaversparadise.gui.menu.SpinningJennyMenu;
-import xox.labvorty.weaversparadise.gui.menu.DyemakingMenu;
-import xox.labvorty.weaversparadise.gui.menu.DyeingBarrelMenu;
-
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import xox.labvorty.weaversparadise.gui.menu.PlushieSkinMenu;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
-import xox.labvorty.weaversparadise.gui.menu.ClothcraftingMenu;
+import xox.labvorty.weaversparadise.gui.menu.*;
 
 public class WeaversParadiseMenus {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, WeaversParadiseMod.MOD_ID);

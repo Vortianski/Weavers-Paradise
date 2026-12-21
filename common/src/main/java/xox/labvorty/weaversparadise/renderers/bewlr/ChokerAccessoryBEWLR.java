@@ -20,12 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.DyedItemColor;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseItems;
-import xox.labvorty.weaversparadise.data.model.BasicPlateModel;
-import xox.labvorty.weaversparadise.data.model.BasicRingModel;
-import xox.labvorty.weaversparadise.data.model.BellModel;
-import xox.labvorty.weaversparadise.data.model.CatRingModel;
-import xox.labvorty.weaversparadise.data.model.FishModel;
-import xox.labvorty.weaversparadise.data.model.HeartModel;
+import xox.labvorty.weaversparadise.data.model.*;
 import xox.labvorty.weaversparadise.renderers.utilities.ClothingBoneRendering;
 
 public class ChokerAccessoryBEWLR extends BlockEntityWithoutLevelRenderer {

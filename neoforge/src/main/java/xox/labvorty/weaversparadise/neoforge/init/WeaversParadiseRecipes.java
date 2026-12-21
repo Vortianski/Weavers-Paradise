@@ -1,7 +1,5 @@
 package xox.labvorty.weaversparadise.neoforge.init;
 
-import xox.labvorty.weaversparadise.data.recipes.SpinningJennyRecipe;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -10,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
 import xox.labvorty.weaversparadise.data.recipes.ClothcraftingRecipe;
+import xox.labvorty.weaversparadise.data.recipes.SpinningJennyRecipe;
 import xox.labvorty.weaversparadise.neoforge.data.recipe.QualityResultRecipe;
 import xox.labvorty.weaversparadise.neoforge.data.recipe.QualityResultShapelessRecipe;
 

@@ -5,9 +5,9 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
-import xox.labvorty.weaversparadise.fabric.utilities.NonConflictMapping;
 import xox.labvorty.weaversparadise.data.network.OpenUpperWearPacket;
 import xox.labvorty.weaversparadise.data.network.TrinketSoundPacket;
+import xox.labvorty.weaversparadise.fabric.utilities.NonConflictMapping;
 
 public class WeaversParadiseKeyMappings {
     public static NonConflictMapping MINIGAME_UP;

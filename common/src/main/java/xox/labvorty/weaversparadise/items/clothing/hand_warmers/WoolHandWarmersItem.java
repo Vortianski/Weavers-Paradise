@@ -6,7 +6,7 @@ import xox.labvorty.weaversparadise.items.defined.HandWarmers;
 
 public class WoolHandWarmersItem extends DoubleSidedClothingItem implements HandWarmers {
     public WoolHandWarmersItem() {
-        super(EquipmentSlot.FEET);
+        super(EquipmentSlot.CHEST);
     }
 
     @Override

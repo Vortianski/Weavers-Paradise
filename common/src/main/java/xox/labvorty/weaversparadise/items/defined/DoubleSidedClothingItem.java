@@ -22,9 +22,7 @@ import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
 import xox.labvorty.weaversparadise.data.components.ClothingDataMigration;
 import xox.labvorty.weaversparadise.data.components.ClothingSideData;
 import xox.labvorty.weaversparadise.data.components.DoubleSidedClothingData;
-import xox.labvorty.weaversparadise.data.components.SingleSidedClothingData;
 import xox.labvorty.weaversparadise.data.tooltip_components.DoubleSidedTooltipComponent;
-import xox.labvorty.weaversparadise.data.tooltip_components.SingleSidedTooltipComponent;
 import xox.labvorty.weaversparadise.gui.screen.ClothingInfoScreen;
 
 import java.util.List;

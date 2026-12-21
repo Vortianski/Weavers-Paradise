@@ -6,8 +6,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xox.labvorty.weaversparadise.fabric.compat.emotecraft.BendContext;
 import xox.labvorty.weaversparadise.data.model.HandWarmersModel;
+import xox.labvorty.weaversparadise.fabric.compat.emotecraft.BendContext;
 
 @Mixin(value = HandWarmersModel.class, remap = false)
 public class HandWarmersModelMixin {

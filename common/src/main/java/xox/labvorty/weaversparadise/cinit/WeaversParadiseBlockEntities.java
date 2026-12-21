@@ -1,15 +1,7 @@
 package xox.labvorty.weaversparadise.cinit;
 
-import xox.labvorty.weaversparadise.block.entities.DyeingBarrelBlockEntity;
-
-import xox.labvorty.weaversparadise.block.entities.DyemakingBlockEntity;
-
-import xox.labvorty.weaversparadise.block.entities.SpinningJennyBlockEntity;
-
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import xox.labvorty.weaversparadise.block.entities.PlushieBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.BlahajBlockEntity;
-import xox.labvorty.weaversparadise.block.entities.ClothcraftingBlockEntity;
+import xox.labvorty.weaversparadise.block.entities.*;
 
 import java.util.function.Supplier;
 

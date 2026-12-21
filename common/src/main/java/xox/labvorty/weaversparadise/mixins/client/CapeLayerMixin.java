@@ -21,15 +21,24 @@ import xox.labvorty.weaversparadise.renderers.utilities.CapeRendering;
 
 @Mixin(CapeLayer.class)
 public abstract class CapeLayerMixin {
-
-    @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V",
-            at = @At("HEAD"), cancellable = true)
-    private void weaversparadise$renderCape(PoseStack pose, MultiBufferSource buffers, int packedLight,
-                                          AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
-                                          float partialTick, float ageInTicks, float netHeadYaw, float headPitch,
-                                          CallbackInfo ci) {
-        if (player.isInvisible() || !player.isModelPartShown(PlayerModelPart.CAPE)
-                || player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) return;
+    @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V", at = @At("HEAD"), cancellable = true)
+    private void weaversparadise$renderCape(
+            PoseStack pose,
+            MultiBufferSource buffers,
+            int packedLight,
+            AbstractClientPlayer player,
+            float limbSwing,
+            float limbSwingAmount,
+            float partialTick,
+            float ageInTicks,
+            float netHeadYaw,
+            float headPitch,
+            CallbackInfo ci
+    ) {
+        if (player.isInvisible()
+                || !player.isModelPartShown(PlayerModelPart.CAPE)
+                || player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)
+        ) return;
 
         ItemStack cape = CapeRendering.findCape(player);
         if (cape.isEmpty()) {
@@ -38,12 +47,9 @@ public abstract class CapeLayerMixin {
 
         PlayerModel<?> model = ((CapeLayer) (Object) this).getParentModel();
 
-        double dx = Mth.lerp((double) partialTick, player.xCloakO, player.xCloak)
-                - Mth.lerp((double) partialTick, player.xo, player.getX());
-        double dy = Mth.lerp((double) partialTick, player.yCloakO, player.yCloak)
-                - Mth.lerp((double) partialTick, player.yo, player.getY());
-        double dz = Mth.lerp((double) partialTick, player.zCloakO, player.zCloak)
-                - Mth.lerp((double) partialTick, player.zo, player.getZ());
+        double dx = Mth.lerp((double) partialTick, player.xCloakO, player.xCloak) - Mth.lerp((double) partialTick, player.xo, player.getX());
+        double dy = Mth.lerp((double) partialTick, player.yCloakO, player.yCloak) - Mth.lerp((double) partialTick, player.yo, player.getY());
+        double dz = Mth.lerp((double) partialTick, player.zCloakO, player.zCloak) - Mth.lerp((double) partialTick, player.zo, player.getZ());
 
         float yaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot);
         double sin = Mth.sin(yaw * Mth.DEG_TO_RAD);
@@ -57,8 +63,7 @@ public abstract class CapeLayerMixin {
 
         pose.pushPose();
         double capeOffset = 0.125;
-        if (player.isModelPartShown(PlayerModelPart.JACKET)
-                && WeaversConfig.skinLayers.getAsBoolean()) {
+        if (player.isModelPartShown(PlayerModelPart.JACKET) && WeaversConfig.skinLayers.getAsBoolean()) {
             capeOffset += 1.0 / 64.0;
         }
         pose.translate(0.0, 0.0, capeOffset);
@@ -66,8 +71,7 @@ public abstract class CapeLayerMixin {
         pose.mulPose(Axis.ZP.rotationDegrees(sideways / 2.0f));
         pose.mulPose(Axis.YP.rotationDegrees(180.0f - sideways / 2.0f));
 
-        boolean rendered = CapeRendering.render(cape, player, pose, buffers, packedLight, cape.hasFoil(),
-                ((PlayerModelAccessor) model).weaversparadise$getCloak()::render);
+        boolean rendered = CapeRendering.render(cape, player, pose, buffers, packedLight, cape.hasFoil(), ((PlayerModelAccessor) model).weaversparadise$getCloak()::render);
         pose.popPose();
 
         if (rendered) ci.cancel();

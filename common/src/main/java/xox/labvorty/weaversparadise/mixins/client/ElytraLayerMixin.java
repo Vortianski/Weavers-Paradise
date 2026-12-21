@@ -19,14 +19,12 @@ import xox.labvorty.weaversparadise.renderers.utilities.CapeRendering;
 
 @Mixin(ElytraLayer.class)
 public abstract class ElytraLayerMixin<T extends LivingEntity, M extends EntityModel<T>> {
-
     @Shadow
     @Final
     private ElytraModel<T> elytraModel;
 
     @SuppressWarnings("unchecked")
-    @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V",
-            at = @At("HEAD"), cancellable = true)
+    @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V", at = @At("HEAD"), cancellable = true)
     private void weaversparadise$renderElytra(PoseStack pose, MultiBufferSource buffers, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
         ItemStack elytra = entity.getItemBySlot(EquipmentSlot.CHEST);
         if (!elytra.is(Items.ELYTRA)) {

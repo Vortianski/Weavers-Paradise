@@ -24,11 +24,7 @@ import xox.labvorty.weaversparadise.items.defined.Pants;
 import xox.labvorty.weaversparadise.items.defined.Upperwear;
 import xox.labvorty.weaversparadise.utilities.EquipmentItems;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Predicate;
 
 public final class ClothingEnchantmentEffects {

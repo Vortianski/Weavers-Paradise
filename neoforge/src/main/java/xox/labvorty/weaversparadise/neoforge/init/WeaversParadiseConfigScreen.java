@@ -6,9 +6,9 @@ import xox.labvorty.vortylib.data.config.ConfigHolder;
 import xox.labvorty.vortylib.data.config.ModEntry;
 import xox.labvorty.vortylib.data.config.ModRegistry;
 import xox.labvorty.vortylib.data.config.SocialType;
+import xox.labvorty.weaversparadise.data.config.WeaversConfig;
 import xox.labvorty.weaversparadise.neoforge.data.config.ClientConfig;
 import xox.labvorty.weaversparadise.neoforge.data.config.CommonConfig;
-import xox.labvorty.weaversparadise.data.config.WeaversConfig;
 
 import java.util.List;
 

@@ -7,10 +7,10 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
-import xox.labvorty.weaversparadise.fabric.data.recipe.QualityResultRecipe;
-import xox.labvorty.weaversparadise.fabric.data.recipe.QualityResultShapelessRecipe;
 import xox.labvorty.weaversparadise.data.recipes.ClothcraftingRecipe;
 import xox.labvorty.weaversparadise.data.recipes.SpinningJennyRecipe;
+import xox.labvorty.weaversparadise.fabric.data.recipe.QualityResultRecipe;
+import xox.labvorty.weaversparadise.fabric.data.recipe.QualityResultShapelessRecipe;
 
 public class WeaversParadiseRecipes {
     public static RecipeSerializer<QualityResultRecipe> QUALITY_RECIPE = register(

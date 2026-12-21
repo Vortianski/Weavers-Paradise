@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import xox.labvorty.weaversparadise.neoforge.compat.emotecraft.BendContext;
 import xox.labvorty.weaversparadise.data.model.UpperWearModel;
+import xox.labvorty.weaversparadise.neoforge.compat.emotecraft.BendContext;
 
 @Mixin(value = UpperWearModel.class, remap = false)
 public class UpperWearModelMixin {

@@ -9,11 +9,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Vector3f;
-import xox.labvorty.weaversparadise.data.model.ChokerModel;
 import xox.labvorty.weaversparadise.data.model.UshankaModel;
-import xox.labvorty.weaversparadise.items.clothing.misc.ChokerItem;
 import xox.labvorty.weaversparadise.items.defined.Ushanka;
-import xox.labvorty.weaversparadise.renderers.model.ChokerModelRenderer;
 import xox.labvorty.weaversparadise.renderers.model.UshankaModelRenderer;
 import xox.labvorty.weaversparadise.renderers.utilities.RenderingData;
 

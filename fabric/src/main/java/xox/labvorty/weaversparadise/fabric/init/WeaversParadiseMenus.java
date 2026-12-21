@@ -5,12 +5,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import xox.labvorty.weaversparadise.gui.menu.PlushieSkinMenu;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
-import xox.labvorty.weaversparadise.gui.menu.ClothcraftingMenu;
-import xox.labvorty.weaversparadise.gui.menu.DyeingBarrelMenu;
-import xox.labvorty.weaversparadise.gui.menu.DyemakingMenu;
-import xox.labvorty.weaversparadise.gui.menu.SpinningJennyMenu;
+import xox.labvorty.weaversparadise.gui.menu.*;
 
 public class WeaversParadiseMenus {
     public static final MenuType<ClothcraftingMenu> CLOTHCRAFTING = Registry.register(
