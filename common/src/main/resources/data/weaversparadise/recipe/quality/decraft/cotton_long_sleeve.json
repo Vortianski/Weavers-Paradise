@@ -1,0 +1,16 @@
+{
+  "type": "weaversparadise:quality_shapeless_crafting",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "weaversparadise:cotton_long_sleeve"
+    },
+    {
+      "item": "weaversparadise:weavers_shears"
+    }
+  ],
+  "result": {
+    "id": "weaversparadise:cotton_cloth",
+    "count": 11
+  }
+}

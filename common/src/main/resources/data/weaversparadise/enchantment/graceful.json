@@ -1,0 +1,38 @@
+{
+  "description": {
+    "translate": "enchantment.weaversparadise.graceful"
+  },
+  "supported_items": [
+    "weaversparadise:silk_shirt",
+    "weaversparadise:silk_crop_top_long_sleeved",
+    "weaversparadise:silk_crop_top_short_sleeved",
+    "weaversparadise:silk_cold_shoulder_top",
+    "weaversparadise:tank_top",
+    "weaversparadise:silk_pants",
+    "weaversparadise:silk_shorts",
+    "weaversparadise:silk_hand_warmers"
+  ],
+  "primary_items": [
+    "weaversparadise:silk_shirt",
+    "weaversparadise:silk_crop_top_long_sleeved",
+    "weaversparadise:silk_crop_top_short_sleeved",
+    "weaversparadise:silk_cold_shoulder_top",
+    "weaversparadise:tank_top",
+    "weaversparadise:silk_pants",
+    "weaversparadise:silk_shorts",
+    "weaversparadise:silk_hand_warmers"
+  ],
+  "weight": 8,
+  "max_level": 5,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 18,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 3,
+  "slots": [],
+  "effects": {}
+}

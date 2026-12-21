@@ -1,0 +1,54 @@
+{
+  "name": "item.weaversparadise.overalls",
+  "category": "clothing",
+  "icon": "weaversparadise:overalls",
+  "background": "challenge",
+  "x": -1,
+  "y": 6,
+  "pages": [
+    {
+      "type": "weaversparadise:single_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.overalls",
+        "item": "weaversparadise:overalls",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.25
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.overalls"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/overalls"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/decraft/overalls"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing",
+      "line_reversed": true
+    }
+  ]
+}

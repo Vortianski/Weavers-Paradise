@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "weaversparadise:cotton_spool",
+    "weaversparadise:silk_spool",
+    "weaversparadise:wool_spool",
+    "weaversparadise:denim_spool"
+  ]
+}

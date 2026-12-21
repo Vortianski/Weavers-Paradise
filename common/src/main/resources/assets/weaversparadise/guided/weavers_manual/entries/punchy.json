@@ -1,0 +1,35 @@
+{
+  "name": "weaversparadise.guided.entry.punchy",
+  "category": "compatibilities",
+  "icon": "minecraft:mace",
+  "background": "challenge",
+  "x": 2,
+  "y": -1,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.punchy",
+        "title": "weaversparadise.guided.entry.punchy"
+      }
+    },
+    {
+      "type": "guided:image",
+      "definition": {
+        "image": "weaversparadise:textures/guided/punchy.png",
+        "aspect_ratio": "16:9",
+        "texture_width": 854,
+        "texture_height": 480
+      }
+    }
+  ],
+  "condition": {
+    "type": "guided:modid",
+    "mod": "punchy"
+  },
+  "parents": [
+    {
+      "entry": "compatibilities"
+    }
+  ]
+}

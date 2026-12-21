@@ -1,0 +1,19 @@
+{
+  "type": "weaversparadise:quality_shapeless_crafting",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "weaversparadise:wool_upperwear_base"
+    },
+    {
+      "item": "weaversparadise:weavers_shears"
+    },
+    {
+      "item": "weaversparadise:threaded_needle"
+    }
+  ],
+  "result": {
+    "id": "weaversparadise:wool_vest",
+    "count": 1
+  }
+}

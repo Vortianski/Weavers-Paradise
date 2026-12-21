@@ -1,0 +1,48 @@
+{
+  "name": "item.weaversparadise.cotton_shirt",
+  "category": "clothing",
+  "icon": "weaversparadise:cotton_shirt",
+  "background": "challenge",
+  "x": 2,
+  "y": -1,
+  "pages": [
+    {
+      "type": "weaversparadise:single_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.cotton_shirt",
+        "item": "weaversparadise:cotton_shirt",
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.0
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.cotton_shirt"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/cotton_shirt"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/decraft/cotton_shirt"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing"
+    }
+  ]
+}

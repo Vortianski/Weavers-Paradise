@@ -1,0 +1,48 @@
+{
+  "name": "item.weaversparadise.wool_cold_shoulder_top",
+  "category": "clothing",
+  "icon": "weaversparadise:wool_cold_shoulder_top",
+  "background": "challenge",
+  "x": 11,
+  "y": -1,
+  "pages": [
+    {
+      "type": "weaversparadise:single_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.wool_cold_shoulder_top",
+        "item": "weaversparadise:wool_cold_shoulder_top",
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.0
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.wool_cold_shoulder_top"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/wool_cold_shoulder_top"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/decraft/wool_cold_shoulder_top"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing"
+    }
+  ]
+}

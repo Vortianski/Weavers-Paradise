@@ -1,0 +1,39 @@
+{
+  "name": "weaversparadise.guided.entry.welcome",
+  "category": "getting_started",
+  "icon": "weaversparadise:wild_cotton",
+  "background": "challenge",
+  "x": 0,
+  "y": 0,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.welcome_1",
+        "title": "weaversparadise.guided.entry.welcome"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:workstations/spinning_jenny"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.welcome_2"
+      }
+    },
+    {
+      "type": "guided:image",
+      "definition": {
+        "image": "weaversparadise:textures/guided/wild_cotton.png",
+        "aspect_ratio": "1:1",
+        "texture_width": 991,
+        "texture_height": 991,
+        "text": "weaversparadise.guided.entry.text.welcome_3"
+      }
+    }
+  ]
+}

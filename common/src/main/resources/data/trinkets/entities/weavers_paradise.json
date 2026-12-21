@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "entities": [
+    "minecraft:player",
+    "minecraft:armor_stand"
+  ],
+  "slots": [
+    "head/hat",
+    "chest/necklace",
+    "chest/choker",
+    "chest/cape",
+    "hand/gloves",
+    "legs/legwear",
+    "legs/pants",
+    "chest/upperwear",
+    "chest/armor_cosmetics"
+  ]
+}

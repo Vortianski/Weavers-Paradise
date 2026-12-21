@@ -1,0 +1,16 @@
+{
+  "type": "weaversparadise:quality_shapeless_crafting",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "weaversparadise:wool_cold_shoulder_top"
+    },
+    {
+      "item": "weaversparadise:weavers_shears"
+    }
+  ],
+  "result": {
+    "id": "weaversparadise:wool_cloth",
+    "count": 11
+  }
+}

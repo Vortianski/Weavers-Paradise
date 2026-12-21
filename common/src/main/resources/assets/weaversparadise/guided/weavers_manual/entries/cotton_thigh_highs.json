@@ -1,0 +1,49 @@
+{
+  "name": "item.weaversparadise.cotton_thigh_highs",
+  "category": "clothing",
+  "icon": "weaversparadise:cotton_thigh_highs",
+  "background": "challenge",
+  "x": 1,
+  "y": 6,
+  "pages": [
+    {
+      "type": "weaversparadise:double_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.cotton_thigh_highs",
+        "item": "weaversparadise:cotton_thigh_highs",
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.25
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.cotton_thigh_highs"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/cotton_thigh_highs"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/decraft/cotton_thigh_highs"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing",
+      "line_reversed": true
+    }
+  ]
+}

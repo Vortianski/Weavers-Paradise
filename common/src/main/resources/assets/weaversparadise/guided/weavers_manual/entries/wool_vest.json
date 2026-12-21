@@ -1,0 +1,48 @@
+{
+  "name": "item.weaversparadise.wool_vest",
+  "category": "clothing",
+  "icon": "weaversparadise:wool_vest",
+  "background": "challenge",
+  "x": 9,
+  "y": 1,
+  "pages": [
+    {
+      "type": "weaversparadise:single_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.wool_vest",
+        "item": "weaversparadise:wool_vest",
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.0
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.wool_vest"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/wool_vest"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/decraft/wool_vest"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+repositories {
+    maven {
+        name = "Sleeping Town"
+        url = "https://repo.sleeping.town/"
+    }
+
+    maven {
+        name = "TerraformersMC"
+        url = "https://maven.terraformersmc.com/"
+    }
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    modImplementation "xox.labvorty.vortylib:vortylib-common:1.3.1"
+
+    // Guided
+    modImplementation "xox.labvorty.guided:guided-common:1.2.1"
+}

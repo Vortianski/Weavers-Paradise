@@ -1,0 +1,26 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "bab",
+    "cd "
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:cotton_upperwear_base"
+    },
+    "b": {
+      "item": "weaversparadise:cotton_sleeve_short"
+    },
+    "c": {
+      "item": "weaversparadise:weavers_shears"
+    },
+    "d": {
+      "item": "weaversparadise:threaded_needle"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:cotton_crop_top_short_sleeved",
+    "count": 1
+  }
+}

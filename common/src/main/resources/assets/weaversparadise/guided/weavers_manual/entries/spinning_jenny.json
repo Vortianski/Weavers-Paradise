@@ -1,0 +1,32 @@
+{
+  "name": "weaversparadise.guided.entry.spinning_jenny",
+  "category": "getting_started",
+  "icon": "weaversparadise:spinning_jenny",
+  "background": "challenge",
+  "x": 2,
+  "y": 0,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.spinning_jenny_1",
+        "title": "weaversparadise.guided.entry.spinning_jenny"
+      }
+    },
+    {
+      "type": "guided:image",
+      "definition": {
+        "image": "weaversparadise:textures/guided/spinning_jenny.png",
+        "aspect_ratio": "1:1",
+        "texture_width": 991,
+        "texture_height": 991,
+        "text": "weaversparadise.guided.entry.text.spinning_jenny_2"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "welcome"
+    }
+  ]
+}

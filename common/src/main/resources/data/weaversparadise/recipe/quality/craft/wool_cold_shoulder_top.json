@@ -1,0 +1,23 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "bab",
+    "c  "
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:wool_upperwear_base"
+    },
+    "b": {
+      "item": "weaversparadise:wool_sleeve_long"
+    },
+    "c": {
+      "item": "weaversparadise:weavers_shears"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:wool_cold_shoulder_top",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "weaversparadise.guided.entry.emotecraft",
+  "category": "compatibilities",
+  "icon": "weaversparadise:chromatic_dust",
+  "background": "challenge",
+  "x": 2,
+  "y": 1,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.emotecraft",
+        "title": "weaversparadise.guided.entry.emotecraft"
+      }
+    }
+  ],
+  "condition": {
+    "type": "guided:modid",
+    "mod": "playeranimator"
+  },
+  "parents": [
+    {
+      "entry": "compatibilities"
+    }
+  ]
+}

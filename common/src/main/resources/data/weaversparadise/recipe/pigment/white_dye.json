@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:white_dye"
+    },
+    {
+      "item": "weaversparadise:mortar_and_pestle"
+    }
+  ],
+  "result": {
+    "id": "weaversparadise:pure_dye",
+    "count": 1,
+    "components": {
+      "minecraft:dyed_color": {
+        "rgb": 16383998,
+        "show_in_tooltip": false
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "a a",
+    "a a",
+    "a a"
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:silk_cloth"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:silk_thigh_highs",
+    "count": 1
+  }
+}

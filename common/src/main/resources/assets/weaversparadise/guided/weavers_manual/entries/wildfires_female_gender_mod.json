@@ -1,0 +1,26 @@
+{
+  "name": "weaversparadise.guided.entry.wildfires_female_gender_mod",
+  "category": "compatibilities",
+  "icon": "weaversparadise:chromatic_bloom_fruit",
+  "background": "challenge",
+  "x": 3,
+  "y": 1,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.wildfires_female_gender_mod",
+        "title": "weaversparadise.guided.entry.wildfires_female_gender_mod"
+      }
+    }
+  ],
+  "condition": {
+    "type": "guided:modid",
+    "mod": "wildfire_gender"
+  },
+  "parents": [
+    {
+      "entry": "compatibilities"
+    }
+  ]
+}

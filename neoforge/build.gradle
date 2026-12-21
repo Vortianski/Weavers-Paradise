@@ -1,0 +1,139 @@
+plugins {
+    id 'com.gradleup.shadow'
+}
+
+architectury {
+    platformSetupLoomIde()
+    neoForge()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentNeoForge.extendsFrom common
+
+    shadowBundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+repositories {
+    maven {
+        name = 'NeoForged'
+        url = 'https://maven.neoforged.net/releases'
+    }
+
+    maven {
+        name = "Curios Maven"
+        url = "https://maven.theillusivec4.top/"
+    }
+
+    maven {
+        name = "Create Maven"
+        url = "https://maven.createmod.net"
+    }
+
+    maven {
+        url = "https://maven.ithundxr.dev/snapshots"
+    }
+
+    maven {
+        name = "Sleeping Town"
+        url = "https://repo.sleeping.town/"
+    }
+
+    maven {
+        name = "TerraformersMC"
+        url = "https://maven.terraformersmc.com/"
+    }
+
+    maven {
+        name = "CurseMaven"
+        url = "https://cursemaven.com"
+    }
+
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
+
+    maven {
+        name = "KosmX maven"
+        url = 'https://maven.kosmx.dev/'
+    }
+
+    maven {
+        name = "ModMaven"
+        url = "https://modmaven.dev"
+    }
+}
+
+dependencies {
+    neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
+
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')
+
+    modImplementation "xox.labvorty.vortylib:vortylib-neoforge:1.3.1"
+
+    // Guided
+    modImplementation "xox.labvorty.guided:guided-neoforge:1.2.1"
+
+    // Curios API
+    compileOnlyApi "top.theillusivec4.curios:curios-neoforge:$rootProject.curios_version"
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:$rootProject.curios_version"
+
+    // Create
+    implementation("com.simibubi.create:create-$rootProject.minecraft_version:$rootProject.create_version:slim") { transitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:$rootProject.ponder_version+mc$rootProject.minecraft_version")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-$rootProject.minecraft_version:$rootProject.flywheel_version")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-$rootProject.minecraft_version:$rootProject.flywheel_version")
+    implementation("com.tterrag.registrate:Registrate:$rootProject.registrate_version")
+
+    // Wildfire's Female Gender Mod
+    implementation("maven.modrinth:bcOsQHnC:kKffHCGl")
+
+    // EMI
+    compileOnly "curse.maven:emi-580555:8081408"
+
+    // JEI
+    compileOnly("mezz.jei:jei-$rootProject.minecraft_version-neoforge-api:$rootProject.jei_version")
+
+    // Punchy
+    compileOnly "maven.modrinth:8aoMKplv:UdhuOSin"
+
+    // EmoteCraft
+    compileOnly("dev.kosmx.player-anim:player-animation-lib-forge:$rootProject.player_anim_version")
+    compileOnly("io.github.kosmx.bendy-lib:bendy-lib-forge:$rootProject.bendylib_version")
+
+    // Epic Fight
+    implementation "curse.maven:epic-fight-mod-405076:8175609"
+
+    // Cold Sweat
+    // runtimeOnly("curse.maven:cold-sweat-506194:7370181")
+
+    // Legendary Survival Overhaul
+    // runtimeOnly("curse.maven:legendary-survival-overhaul-840254:7603851")
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: inputs.properties.version
+    }
+}
+
+shadowJar {
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'dev-shadow'
+}
+
+remapJar {
+    inputFile.set shadowJar.archiveFile
+}

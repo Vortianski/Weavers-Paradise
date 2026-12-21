@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "weaversparadise:cotton_pants",
+    "weaversparadise:silk_pants",
+    "weaversparadise:wool_pants",
+    "weaversparadise:denim_pants",
+    "weaversparadise:cotton_shorts",
+    "weaversparadise:silk_shorts",
+    "weaversparadise:wool_shorts",
+    "weaversparadise:denim_shorts",
+    "weaversparadise:overalls",
+    "weaversparadise:cotton_skirt"
+  ]
+}

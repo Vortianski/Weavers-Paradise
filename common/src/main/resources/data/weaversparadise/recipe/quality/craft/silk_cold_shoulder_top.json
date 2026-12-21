@@ -1,0 +1,23 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "bab",
+    "c  "
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:silk_upperwear_base"
+    },
+    "b": {
+      "item": "weaversparadise:silk_sleeve_long"
+    },
+    "c": {
+      "item": "weaversparadise:weavers_shears"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:silk_cold_shoulder_top",
+    "count": 1
+  }
+}

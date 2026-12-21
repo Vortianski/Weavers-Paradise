@@ -1,0 +1,48 @@
+{
+  "name": "item.weaversparadise.cotton_crop_top_long_sleeved",
+  "category": "clothing",
+  "icon": "weaversparadise:cotton_crop_top_long_sleeved",
+  "background": "challenge",
+  "x": 5,
+  "y": -1,
+  "pages": [
+    {
+      "type": "weaversparadise:single_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.cotton_crop_top_long_sleeved",
+        "item": "weaversparadise:cotton_crop_top_long_sleeved",
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.0
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.cotton_crop_top_long_sleeved"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/cotton_crop_top_long_sleeved"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/decraft/cotton_crop_top_long_sleeved"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing"
+    }
+  ]
+}

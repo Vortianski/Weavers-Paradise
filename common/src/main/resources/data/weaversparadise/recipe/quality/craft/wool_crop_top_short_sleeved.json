@@ -1,0 +1,26 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "bab",
+    "cd "
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:wool_upperwear_base"
+    },
+    "b": {
+      "item": "weaversparadise:wool_sleeve_short"
+    },
+    "c": {
+      "item": "weaversparadise:weavers_shears"
+    },
+    "d": {
+      "item": "weaversparadise:threaded_needle"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:wool_crop_top_short_sleeved",
+    "count": 1
+  }
+}

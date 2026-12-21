@@ -1,0 +1,29 @@
+{
+  "name": "item.weaversparadise.leather_gloves",
+  "category": "clothing",
+  "icon": "weaversparadise:leather_gloves",
+  "background": "challenge",
+  "x": -5,
+  "y": 1,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "title": "item.weaversparadise.leather_gloves",
+        "text": "weaversparadise.guided.entry.text.leather_gloves"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:misc/leather_gloves"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing",
+      "line_reversed": true
+    }
+  ]
+}

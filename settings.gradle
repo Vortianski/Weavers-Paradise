@@ -1,0 +1,33 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.architectury.dev/' }
+        maven { url = 'https://files.minecraftforge.net/maven/' }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'weaversparadise'
+
+include 'common'
+include 'fabric'
+include 'neoforge'
+
+def vortyLibPath = System.getenv("VORTYLIB_PATH") ?: "../vortylib-1.21.1"
+includeBuild(vortyLibPath) {
+    dependencySubstitution {
+        substitute module("xox.labvorty.vortylib:vortylib-common") using project(":common")
+        substitute module("xox.labvorty.vortylib:vortylib-fabric") using project(":fabric")
+        substitute module("xox.labvorty.vortylib:vortylib-neoforge") using project(":neoforge")
+    }
+}
+
+
+def guidedPath = System.getenv("GUIDED_PATH") ?: "../guided-1.21.1"
+includeBuild(guidedPath) {
+    dependencySubstitution {
+        substitute module("xox.labvorty.guided:guided-common") using project(":common")
+        substitute module("xox.labvorty.guided:guided-fabric") using project(":fabric")
+        substitute module("xox.labvorty.guided:guided-neoforge") using project(":neoforge")
+    }
+}

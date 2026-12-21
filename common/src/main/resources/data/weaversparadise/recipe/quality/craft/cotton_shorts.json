@@ -1,0 +1,23 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "aa",
+    "bc"
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:cotton_pant_leg"
+    },
+    "b": {
+      "item": "weaversparadise:threaded_needle"
+    },
+    "c": {
+      "item": "weaversparadise:weavers_shears"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:cotton_shorts",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "bab",
+    "cd "
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:silk_upperwear_base"
+    },
+    "b": {
+      "item": "weaversparadise:silk_sleeve_long"
+    },
+    "c": {
+      "item": "weaversparadise:weavers_shears"
+    },
+    "d": {
+      "item": "weaversparadise:threaded_needle"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:silk_crop_top_long_sleeved",
+    "count": 1
+  }
+}

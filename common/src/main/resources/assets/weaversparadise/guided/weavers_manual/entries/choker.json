@@ -1,0 +1,85 @@
+{
+  "name": "item.weaversparadise.choker",
+  "category": "clothing",
+  "icon": "weaversparadise:choker",
+  "background": "challenge",
+  "x": -1,
+  "y": -2,
+  "pages": [
+    {
+      "type": "weaversparadise:double_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.choker",
+        "item": "weaversparadise:choker",
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.0
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.choker"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/choker"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "title": "item.weaversparadise.bell",
+        "text": "weaversparadise.guided.entry.text.bell"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "title": "item.weaversparadise.plate",
+        "text": "weaversparadise.guided.entry.text.plate"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "title": "item.weaversparadise.ring",
+        "text": "weaversparadise.guided.entry.text.ring"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "title": "item.weaversparadise.cat_ring",
+        "text": "weaversparadise.guided.entry.text.cat_ring"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "title": "item.weaversparadise.heart",
+        "text": "weaversparadise.guided.entry.text.heart"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "title": "item.weaversparadise.fish",
+        "text": "weaversparadise.guided.entry.text.fish"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing",
+      "line_reversed": true
+    }
+  ]
+}

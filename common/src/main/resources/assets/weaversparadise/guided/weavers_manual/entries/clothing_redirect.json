@@ -1,0 +1,14 @@
+{
+  "name": "weaversparadise.guided.entry.clothing",
+  "category": "getting_started",
+  "type": "guided:category",
+  "target": "clothing",
+  "icon": "minecraft:iron_block",
+  "x": 6,
+  "y": 0,
+  "parents": [
+    {
+      "entry": "clothcrafting"
+    }
+  ]
+}

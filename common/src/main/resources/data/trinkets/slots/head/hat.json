@@ -1,0 +1,8 @@
+{
+  "amount": 1,
+  "icon": "trinkets:gui/slots/hat",
+  "order": 120,
+  "validator_predicates": [
+    "trinkets:tag"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "weaversparadise.guided.entry.clothcrafting",
+  "category": "getting_started",
+  "icon": "weaversparadise:clothcrafting_station",
+  "background": "challenge",
+  "x": 4,
+  "y": 0,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.clothcrafting_1",
+        "title": "weaversparadise.guided.entry.clothcrafting"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:workstations/clothcrafting_station"
+      }
+    },
+    {
+      "type": "guided:gallery",
+      "definition": {
+        "images": [
+          {
+            "image": "weaversparadise:textures/guided/clothcrafting_empty.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          },
+          {
+            "image": "weaversparadise:textures/guided/clothcrafting_filled.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          },
+          {
+            "image": "weaversparadise:textures/guided/clothcrafting_minigame.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          }
+        ],
+        "show_frame": true,
+        "text": "weaversparadise.guided.entry.text.clothcrafting_2"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "spinning_jenny"
+    }
+  ]
+}

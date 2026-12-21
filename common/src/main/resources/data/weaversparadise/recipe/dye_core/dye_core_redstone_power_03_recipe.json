@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "id": "weaversparadise:dye_core",
+    "count": 1,
+    "components": {
+      "weaversparadise:dye_item_data": {
+        "dyeType": "redstone",
+        "lightValue": 3,
+        "primaryColor": -8192000
+      }
+    }
+  }
+}

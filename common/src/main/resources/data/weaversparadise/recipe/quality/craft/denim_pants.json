@@ -1,0 +1,20 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "aa",
+    "b "
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:denim_pant_leg"
+    },
+    "b": {
+      "item": "weaversparadise:threaded_needle"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:denim_pants",
+    "count": 1
+  }
+}

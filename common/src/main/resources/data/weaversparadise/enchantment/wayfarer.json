@@ -1,0 +1,46 @@
+{
+  "description": {
+    "translate": "enchantment.weaversparadise.wayfarer"
+  },
+  "supported_items": [
+    "weaversparadise:cotton_thigh_highs",
+    "weaversparadise:silk_thigh_highs",
+    "weaversparadise:wool_thigh_highs",
+    "weaversparadise:cotton_pants",
+    "weaversparadise:silk_pants",
+    "weaversparadise:wool_pants",
+    "weaversparadise:denim_pants",
+    "weaversparadise:cotton_shorts",
+    "weaversparadise:silk_shorts",
+    "weaversparadise:wool_shorts",
+    "weaversparadise:denim_shorts",
+    "weaversparadise:overalls"
+  ],
+  "primary_items": [
+    "weaversparadise:cotton_thigh_highs",
+    "weaversparadise:silk_thigh_highs",
+    "weaversparadise:wool_thigh_highs",
+    "weaversparadise:cotton_pants",
+    "weaversparadise:silk_pants",
+    "weaversparadise:wool_pants",
+    "weaversparadise:denim_pants",
+    "weaversparadise:cotton_shorts",
+    "weaversparadise:silk_shorts",
+    "weaversparadise:wool_shorts",
+    "weaversparadise:denim_shorts",
+    "weaversparadise:overalls"
+  ],
+  "weight": 7,
+  "max_level": 3,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 30,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 2,
+  "slots": [],
+  "effects": {}
+}

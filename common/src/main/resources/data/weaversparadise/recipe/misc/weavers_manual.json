@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["guided"]
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "guided"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "weaversparadise:cotton_seeds"
+    }
+  ],
+  "result": {
+    "id": "guided:guide_book",
+    "components": {
+      "guided:book_id": "weaversparadise:weavers_manual"
+    },
+    "count": 1
+  }
+}

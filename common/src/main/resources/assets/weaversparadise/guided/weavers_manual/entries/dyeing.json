@@ -1,0 +1,53 @@
+{
+  "name": "weaversparadise.guided.entry.dyeing",
+  "category": "getting_started",
+  "icon": "weaversparadise:dyeing_barrel",
+  "background": "challenge",
+  "x": 0,
+  "y": -4,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.dyeing_1",
+        "title": "weaversparadise.guided.entry.dyeing"
+      }
+    },
+    {
+      "type": "guided:image",
+      "definition": {
+        "image": "weaversparadise:textures/guided/dyeing.png",
+        "aspect_ratio": "1:1",
+        "texture_width": 991,
+        "texture_height": 991
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:workstations/dyeing_barrel"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.dyeing_2",
+        "title": "weaversparadise.guided.entry.dyeing_1"
+      }
+    },
+    {
+      "type": "guided:image",
+      "definition": {
+        "image": "weaversparadise:textures/guided/dyeing_stencil.png",
+        "aspect_ratio": "1:1",
+        "texture_width": 991,
+        "texture_height": 991
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "welcome"
+    }
+  ]
+}

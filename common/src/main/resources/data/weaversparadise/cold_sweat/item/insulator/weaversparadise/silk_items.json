@@ -1,0 +1,35 @@
+{
+  "required_mods": [
+    "weaversparadise"
+  ],
+  "type": "curio",
+  "item": {
+    "items": [
+      "weaversparadise:silk_cold_shoulder_top",
+      "weaversparadise:silk_crop_top_long_sleeved",
+      "weaversparadise:silk_crop_top_short_sleeved",
+      "weaversparadise:silk_hand_warmers",
+      "weaversparadise:silk_pants",
+      "weaversparadise:silk_shirt",
+      "weaversparadise:silk_shorts",
+      "weaversparadise:silk_thigh_highs",
+      "weaversparadise:tank_top"
+    ]
+  },
+  "insulation": {
+    "heat": 1.5,
+    "cold": 0
+  },
+  "entity": {
+    "entities": [
+      "*"
+    ]
+  },
+  "attributes": {},
+  "immune_temp_modifiers": {
+    "cold_sweat:on_fire": 0.1
+  },
+  "hint": {
+    "key": "tooltip.hint.heat_or_cold_item"
+  }
+}

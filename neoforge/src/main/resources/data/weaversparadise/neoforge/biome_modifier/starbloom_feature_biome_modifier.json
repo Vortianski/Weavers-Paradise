@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "weaversparadise:starbloom_feature",
+  "step": "vegetal_decoration"
+}

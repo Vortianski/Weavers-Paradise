@@ -1,0 +1,28 @@
+{
+  "description": {
+    "translate": "enchantment.weaversparadise.trailblazer"
+  },
+  "supported_items": [
+    "weaversparadise:cotton_thigh_highs",
+    "weaversparadise:silk_thigh_highs",
+    "weaversparadise:wool_thigh_highs"
+  ],
+  "primary_items": [
+    "weaversparadise:cotton_thigh_highs",
+    "weaversparadise:silk_thigh_highs",
+    "weaversparadise:wool_thigh_highs"
+  ],
+  "weight": 8,
+  "max_level": 3,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 28,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 2,
+  "slots": [],
+  "effects": {}
+}

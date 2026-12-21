@@ -1,0 +1,19 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "bab"
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:wool_upperwear_base"
+    },
+    "b": {
+      "item": "weaversparadise:wool_sleeve_short"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:wool_t_shirt",
+    "count": 1
+  }
+}

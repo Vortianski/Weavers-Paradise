@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "minecraft:powder_snow_bucket"
+    }
+  ],
+  "result": {
+    "id": "weaversparadise:dye_core",
+    "count": 1,
+    "components": {
+      "weaversparadise:dye_item_data": {
+        "dyeType": "static",
+        "lightValue": 15
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "item.weaversparadise.cotton_hand_warmers",
+  "category": "clothing",
+  "icon": "weaversparadise:cotton_hand_warmers",
+  "background": "challenge",
+  "x": -4,
+  "y": -1,
+  "pages": [
+    {
+      "type": "weaversparadise:double_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.cotton_hand_warmers",
+        "item": "weaversparadise:cotton_hand_warmers",
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.0
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.cotton_hand_warmers"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/cotton_hand_warmers"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/decraft/cotton_hand_warmers"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing"
+    }
+  ]
+}

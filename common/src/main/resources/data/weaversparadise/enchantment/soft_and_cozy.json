@@ -1,0 +1,46 @@
+{
+  "description": {
+    "translate": "enchantment.weaversparadise.soft_and_cozy"
+  },
+  "supported_items": [
+    "weaversparadise:cotton_shirt",
+    "weaversparadise:cotton_t_shirt",
+    "weaversparadise:cotton_long_sleeve",
+    "weaversparadise:cotton_crop_top_long_sleeved",
+    "weaversparadise:cotton_crop_top_short_sleeved",
+    "weaversparadise:cotton_cold_shoulder_top",
+    "weaversparadise:poncho",
+    "weaversparadise:cotton_hoodie",
+    "weaversparadise:cotton_pants",
+    "weaversparadise:cotton_shorts",
+    "weaversparadise:overalls",
+    "weaversparadise:cotton_thigh_highs"
+  ],
+  "primary_items": [
+    "weaversparadise:cotton_shirt",
+    "weaversparadise:cotton_t_shirt",
+    "weaversparadise:cotton_long_sleeve",
+    "weaversparadise:cotton_crop_top_long_sleeved",
+    "weaversparadise:cotton_crop_top_short_sleeved",
+    "weaversparadise:cotton_cold_shoulder_top",
+    "weaversparadise:poncho",
+    "weaversparadise:cotton_hoodie",
+    "weaversparadise:cotton_pants",
+    "weaversparadise:cotton_shorts",
+    "weaversparadise:overalls",
+    "weaversparadise:cotton_thigh_highs"
+  ],
+  "weight": 8,
+  "max_level": 5,
+  "min_cost": {
+    "base": 4,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 14,
+    "per_level_above_first": 8
+  },
+  "slots": [],
+  "anvil_cost": 2,
+  "effects": {}
+}

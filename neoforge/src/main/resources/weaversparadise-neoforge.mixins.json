@@ -1,0 +1,41 @@
+{
+  "required": true,
+  "package": "xox.labvorty.weaversparadise.neo_mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "client.HumanoidArmorLayerMixin",
+    "compat.create.BlahajBlockEntityRendererMixin",
+    "compat.wildfire_female_gender.GenderLayerMixin",
+    "compat.create.PlushieBlockEntityRendererMixin",
+    "compat.create.StockKeeperRequestScreenMixin",
+    "compat.emotecraft.LivingEntityRendererMixin",
+    "compat.emotecraft.ClothingLayerMixin",
+    "compat.emotecraft.UpperWearModelMixin",
+    "compat.emotecraft.HandWarmersModelMixin",
+    "compat.emotecraft.PantsModelMixin",
+    "compat.emotecraft.ThighHighsModelMixin",
+    "compat.emotecraft.ClothingArmPartMixin",
+    "compat.emotecraft.UpperwearModelRendererMixin",
+    "compat.emotecraft.HandWarmersModelRendererMixin",
+    "compat.emotecraft.WornClothingRendererMixin",
+    "compat.emotecraft.ClothingCurioRendererMixin",
+    "compat.epic_fight.FirstPersonRendererMixin",
+    "compat.epic_fight.WearableItemLayerMixin",
+    "compat.epic_fight.ClothingModelPartMixin",
+    "compat.epic_fight.WearableClothingLayerMixin",
+    "compat.epic_fight.PatchedLivingEntityRendererMixin",
+    "compat.epic_fight.CurioClothingRendererMixin"
+  ],
+  "mixins": [
+    "CuriosMixin",
+    "compat.create.BlahajBlockMixin",
+    "compat.create.StockTickerBlockEntityMixin",
+    "ChokerCurioMixin",
+    "ClothingMixin"
+  ],
+  "plugin": "xox.labvorty.weaversparadise.neo_mixin.compat.WeaversParadiseNeoMixinPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

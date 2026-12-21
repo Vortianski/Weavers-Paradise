@@ -1,0 +1,17 @@
+{
+  "name": "weaversparadise.guided.entry.compatibilities",
+  "category": "compatibilities",
+  "icon": "weaversparadise:blahaj",
+  "background": "challenge",
+  "x": 0,
+  "y": 0,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.compatibilities",
+        "title": "weaversparadise.guided.entry.compatibilities"
+      }
+    }
+  ]
+}

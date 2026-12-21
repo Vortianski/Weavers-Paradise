@@ -1,0 +1,77 @@
+{
+  "name": "weaversparadise.guided.entry.dyemaking",
+  "category": "getting_started",
+  "icon": "weaversparadise:dyemaking_block",
+  "background": "challenge",
+  "x": 0,
+  "y": -2,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.dyemaking_1",
+        "title": "weaversparadise.guided.entry.dyemaking"
+      }
+    },
+    {
+      "type": "guided:image",
+      "definition": {
+        "image": "weaversparadise:textures/guided/dyemaking.png",
+        "aspect_ratio": "1:1",
+        "texture_width": 991,
+        "texture_height": 991
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:workstations/dyemaking_table"
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.dyemaking_2",
+        "title": "weaversparadise.guided.entry.dyemaking_1"
+      }
+    },
+    {
+      "type": "guided:gallery",
+      "definition": {
+        "images": [
+          {
+            "image": "weaversparadise:textures/guided/chromatic_bloom.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          },
+          {
+            "image": "weaversparadise:textures/guided/starbloom.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          },
+          {
+            "image": "weaversparadise:textures/guided/chroma_flower.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          },
+          {
+            "image": "weaversparadise:textures/guided/witchroot.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          }
+        ],
+        "text": "weaversparadise.guided.entry.text.dyemaking_3",
+        "show_frame": true
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "welcome"
+    }
+  ]
+}

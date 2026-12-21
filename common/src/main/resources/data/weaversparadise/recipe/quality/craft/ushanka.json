@@ -1,0 +1,23 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "aca",
+    "aba"
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:wool_cloth"
+    },
+    "b": {
+      "item": "weaversparadise:threaded_needle"
+    },
+    "c": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:ushanka",
+    "count": 1
+  }
+}

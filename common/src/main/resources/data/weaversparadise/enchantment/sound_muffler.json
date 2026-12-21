@@ -1,0 +1,26 @@
+{
+  "description": {
+    "translate": "enchantment.weaversparadise.sound_muffler"
+  },
+  "supported_items": [
+    "weaversparadise:wool_thigh_highs",
+    "weaversparadise:wool_hand_warmers"
+  ],
+  "primary_items": [
+    "weaversparadise:wool_thigh_highs",
+    "weaversparadise:wool_hand_warmers"
+  ],
+  "weight": 8,
+  "max_level": 1,
+  "min_cost": {
+    "base": 20,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 0
+  },
+  "slots": [],
+  "anvil_cost": 4,
+  "effects": {}
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "weaversparadise",
+  "version": "${version}",
+  "name": "Weavers Paradise",
+  "description": "Clothing mod that adds trillions of ways to customize yourself",
+  "authors": [
+    "Vortianski"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/members/vortianski/projects",
+    "sources": "https://github.com/Vortianski/Weavers-Paradise"
+  },
+  "license": "MIT",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+    ],
+    "client": [
+      "xox.labvorty.weaversparadise.fabric.client.WeaversParadiseModFabricClient"
+    ],
+    "jei_mod_plugin": [
+      "xox.labvorty.weaversparadise.fabric.compat.jei.JeiCompat"
+    ],
+    "emi": [
+      "xox.labvorty.weaversparadise.fabric.compat.emi.EmiCompat"
+    ]
+  },
+  "mixins": [
+    "weaversparadise.mixins.json",
+    "weaversparadise-fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "vortylib": "*"
+  },
+  "suggests": {
+    "guided": "*"
+  }
+}

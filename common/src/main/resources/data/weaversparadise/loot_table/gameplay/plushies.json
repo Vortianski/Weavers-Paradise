@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "weaversparadise:config_chance",
+          "kind": "plushie"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "weaversparadise:player_plushie",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "weaversparadise:randomize_plushie"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "weaversparadise:blahaj",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "weaversparadise:randomize_plushie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "weaversparadise:config_chance",
+          "kind": "armor_lootbox"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "weaversparadise:armor_lootbox"
+        }
+      ]
+    }
+  ]
+}

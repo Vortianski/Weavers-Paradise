@@ -1,0 +1,54 @@
+{
+  "name": "item.weaversparadise.cotton_skirt",
+  "category": "clothing",
+  "icon": "weaversparadise:cotton_skirt",
+  "background": "challenge",
+  "x": -1,
+  "y": 8,
+  "pages": [
+    {
+      "type": "weaversparadise:double_sided_clothing_list",
+      "definition": {
+        "title": "item.weaversparadise.cotton_skirt",
+        "item": "weaversparadise:cotton_skirt",
+        "translation": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "dye_interval": 40,
+        "huge": false,
+        "can_rotate": true,
+        "rotation_speed": 30,
+        "can_scale": true,
+        "can_drag": true,
+        "show_tooltip": true,
+        "size": 1.25
+      }
+    },
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.cotton_skirt"
+      }
+    },
+    {
+      "type": "guided:registry_shaped_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/craft/cotton_skirt"
+      }
+    },
+    {
+      "type": "guided:registry_shapeless_crafting",
+      "definition": {
+        "recipe": "weaversparadise:quality/decraft/cotton_skirt"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "clothing",
+      "line_reversed": true
+    }
+  ]
+}

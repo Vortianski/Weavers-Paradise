@@ -1,0 +1,8 @@
+{
+  "amount": 1,
+  "icon": "weaversparadise:slot/cape",
+  "order": 123,
+  "validator_predicates": [
+    "trinkets:tag"
+  ]
+}

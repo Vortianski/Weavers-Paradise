@@ -1,0 +1,19 @@
+{
+  "type": "weaversparadise:quality_shapeless_crafting",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "weaversparadise:silk_upperwear_base"
+    },
+    {
+      "item": "weaversparadise:weavers_shears"
+    },
+    {
+      "item": "weaversparadise:threaded_needle"
+    }
+  ],
+  "result": {
+    "id": "weaversparadise:tank_top",
+    "count": 1
+  }
+}

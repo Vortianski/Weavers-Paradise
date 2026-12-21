@@ -1,0 +1,28 @@
+{
+  "description": {
+    "translate": "enchantment.weaversparadise.surefooted"
+  },
+  "supported_items": [
+    "weaversparadise:cotton_thigh_highs",
+    "weaversparadise:silk_thigh_highs",
+    "weaversparadise:wool_thigh_highs"
+  ],
+  "primary_items": [
+    "weaversparadise:cotton_thigh_highs",
+    "weaversparadise:silk_thigh_highs",
+    "weaversparadise:wool_thigh_highs"
+  ],
+  "weight": 6,
+  "max_level": 1,
+  "min_cost": {
+    "base": 12,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 32,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 2,
+  "slots": [],
+  "effects": {}
+}

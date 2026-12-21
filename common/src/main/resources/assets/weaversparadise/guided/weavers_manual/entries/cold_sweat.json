@@ -1,0 +1,26 @@
+{
+  "name": "weaversparadise.guided.entry.cold_sweat",
+  "category": "compatibilities",
+  "icon": "minecraft:mace",
+  "background": "challenge",
+  "x": -3,
+  "y": -1,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.cold_sweat",
+        "title": "weaversparadise.guided.entry.cold_sweat"
+      }
+    }
+  ],
+  "condition": {
+    "type": "guided:modid",
+    "mod": "cold_sweat"
+  },
+  "parents": [
+    {
+      "entry": "compatibilities"
+    }
+  ]
+}

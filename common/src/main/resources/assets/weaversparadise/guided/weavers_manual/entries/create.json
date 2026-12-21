@@ -1,0 +1,46 @@
+{
+  "name": "weaversparadise.guided.entry.create",
+  "category": "compatibilities",
+  "icon": "create:stock_ticker",
+  "background": "challenge",
+  "x": -2,
+  "y": -1,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.create",
+        "title": "weaversparadise.guided.entry.create"
+      }
+    },
+    {
+      "type": "guided:gallery",
+      "definition": {
+        "images": [
+          {
+            "image": "weaversparadise:textures/guided/create_1.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          },
+          {
+            "image": "weaversparadise:textures/guided/create_2.png",
+            "aspect_ratio": "1:1",
+            "texture_width": 991,
+            "texture_height": 991
+          }
+        ],
+        "show_frame": true
+      }
+    }
+  ],
+  "condition": {
+    "type": "guided:modid",
+    "mod": "create"
+  },
+  "parents": [
+    {
+      "entry": "compatibilities"
+    }
+  ]
+}

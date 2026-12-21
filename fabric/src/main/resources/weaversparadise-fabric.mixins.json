@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "package": "xox.labvorty.weaversparadise.fabric_mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "client.HumanoidArmorLayerMixin",
+    "compat.punchy.PunchyArmRendererMixin",
+    "compat.wildfire_female_gender.GenderLayerMixin",
+    "compat.emotecraft.LivingEntityRendererMixin",
+    "compat.emotecraft.ClothingLayerMixin",
+    "compat.emotecraft.UpperWearModelMixin",
+    "compat.emotecraft.HandWarmersModelMixin",
+    "compat.emotecraft.PantsModelMixin",
+    "compat.emotecraft.ThighHighsModelMixin",
+    "compat.emotecraft.ClothingArmPartMixin",
+    "compat.emotecraft.UpperwearModelRendererMixin",
+    "compat.emotecraft.HandWarmersModelRendererMixin",
+    "compat.emotecraft.WornClothingRendererMixin",
+    "compat.emotecraft.ClothingTrinketRendererMixin"
+  ],
+  "mixins": [
+    "TrinketsMixin",
+    "ChokerTrinketMixin",
+    "ClothingMixin"
+  ],
+  "plugin": "xox.labvorty.weaversparadise.fabric_mixin.compat.WeaversParadiseFabricMixinPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

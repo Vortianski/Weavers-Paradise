@@ -1,0 +1,17 @@
+{
+  "name": "weaversparadise.guided.entry.clothing",
+  "category": "clothing",
+  "icon": "weaversparadise:cotton_cloth",
+  "background": "challenge",
+  "x": 0,
+  "y": 0,
+  "pages": [
+    {
+      "type": "guided:text",
+      "definition": {
+        "text": "weaversparadise.guided.entry.text.clothing",
+        "title": "weaversparadise.guided.entry.clothing"
+      }
+    }
+  ]
+}
