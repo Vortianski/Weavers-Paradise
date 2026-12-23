@@ -18,6 +18,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import xox.labvorty.weaversparadise.block.entities.PlushieBlockEntity;
+import xox.labvorty.weaversparadise.cinit.WeaversParadiseBlockEntities;
 
 public class PlushieBlock extends BaseEntityBlock {
     public static final MapCodec<PlushieBlock> CODEC = simpleCodec(PlushieBlock::new);
@@ -60,7 +61,9 @@ public class PlushieBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state, @NotNull BlockEntityType<T> type) {
-        return null;
+        return level.isClientSide ? null : createTickerHelper(
+                type, WeaversParadiseBlockEntities.PLUSHIE_BE.get(), PlushieBlockEntity::tick
+        );
     }
 
     @Override

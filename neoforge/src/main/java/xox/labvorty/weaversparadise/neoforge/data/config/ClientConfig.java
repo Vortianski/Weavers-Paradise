@@ -13,7 +13,7 @@ import java.util.Map;
 public final class ClientConfig {
     public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-    public static final ModConfigSpec.ConfigValue<Boolean> PATCHOULI_WARNING = BUILDER.define("patchouliWarning", true);
+    public static final ModConfigSpec.ConfigValue<Boolean> GUIDED_WARNING = BUILDER.define("guidedWarning", true);
     public static final ModConfigSpec.ConfigValue<Boolean> VERSION_WARNING = BUILDER.define("versionWarning", true);
     public static final ModConfigSpec.ConfigValue<Boolean> FULL_ARMOR = BUILDER.define("fullArmor", false);
     public static final ModConfigSpec.ConfigValue<Boolean> SKIN_LAYERS_COMPATIBILITY = BUILDER.define("skinLayersCompatibility", true);
@@ -62,5 +62,6 @@ public final class ClientConfig {
                 "hat", HAT_RESTRICTOR::get,
                 "skirt", SKIRT_RESTRICTOR::get
         );
+        WeaversConfig.guidedWarning = GUIDED_WARNING::get;
     }
 }

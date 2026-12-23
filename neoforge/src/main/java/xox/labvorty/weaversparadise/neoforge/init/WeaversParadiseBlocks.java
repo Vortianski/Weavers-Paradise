@@ -39,4 +39,8 @@ public class WeaversParadiseBlocks {
     public static final DeferredHolder<Block, Block> SPINNING_JENNY = BLOCKS.register("spinning_jenny", () -> new SpinningJennyBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1.0f).noOcclusion()));
     public static final DeferredHolder<Block, Block> DYEMAKING = BLOCKS.register("dyemaking_block", () -> new DyemakingBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1.0f).noOcclusion()));
     public static final DeferredHolder<Block, Block> DYEING_BARREL = BLOCKS.register("dyeing_barrel", () -> new DyeingBarrelBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1.0f).noOcclusion()));
+    public static final DeferredHolder<Block, Block> COSMETIC_STITCHING_TABLE = BLOCKS.register(
+            "cosmetic_stitching_table",
+            () -> new CosmeticStitchingTableBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0F))
+    );
 }

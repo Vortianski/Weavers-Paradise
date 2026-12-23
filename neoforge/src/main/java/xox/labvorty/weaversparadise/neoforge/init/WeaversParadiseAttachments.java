@@ -1,5 +1,6 @@
 package xox.labvorty.weaversparadise.neoforge.init;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -18,6 +19,15 @@ public final class WeaversParadiseAttachments {
             ATTACHMENTS.register("sculk_pulse", () -> AttachmentType.builder(() -> 0L)
                     .sync(ByteBufCodecs.VAR_LONG)
                     .build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> FIRST_JOIN =
+            ATTACHMENTS.register(
+                    "first_join",
+                    () -> AttachmentType.builder(() -> true)
+                            .serialize(Codec.BOOL)
+                            .copyOnDeath()
+                            .build()
+            );
 
     public static void register(IEventBus modEventBus) {
         ATTACHMENTS.register(modEventBus);

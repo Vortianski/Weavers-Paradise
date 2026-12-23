@@ -4,14 +4,13 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticSlot;
 import xox.labvorty.weaversparadise.data.registries.utilities.CosplayProvider;
 import xox.labvorty.weaversparadise.data.registries.utilities.ModelData;
 import xox.labvorty.weaversparadise.data.registries.utilities.RenderProvider;
 import xox.labvorty.weaversparadise.items.defined.ModelReplacer;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -41,6 +40,37 @@ public final class ModelRegistry {
             renderProvider -> new ModelReplacer.RenderingData(-1, renderProvider.packedLight(), renderProvider.packedOverlay()),
             RenderType::entityTranslucent
     );
+
+    private static final Map<ResourceLocation, Map<CosmeticSlot, Function<ModelData, HumanoidModel<?>>>> PART_MODELS = new HashMap<>();
+    private static final Map<ResourceLocation, Map<CosmeticSlot, Function<RenderProvider, List<ModelReplacer.RenderPass>>>> RENDER_PASSES = new HashMap<>();
+
+    public static void registerPart(ResourceLocation source, CosmeticSlot slot,
+                                    Function<ModelData, HumanoidModel<?>> model,
+                                    Function<RenderProvider, List<ModelReplacer.RenderPass>> passes) {
+        if (getPartModel(source, slot) != null || getRenderPasses(source, slot) != null) {
+            throw new IllegalArgumentException("Duplicate cosmetic model provider: " + source + " / " + slot);
+        }
+        PART_MODELS.computeIfAbsent(source, ignored -> new EnumMap<>(CosmeticSlot.class)).put(slot, model);
+        registerRenderPasses(source, slot, passes);
+    }
+
+    public static Function<ModelData, HumanoidModel<?>> getPartModel(ResourceLocation source, CosmeticSlot slot) {
+        return PART_MODELS.getOrDefault(source, Map.of()).get(slot);
+    }
+
+    public static void registerRenderPasses(ResourceLocation source, CosmeticSlot slot,
+                                            Function<RenderProvider, List<ModelReplacer.RenderPass>> provider) {
+        if (RENDER_PASSES.computeIfAbsent(source, ignored -> new EnumMap<>(CosmeticSlot.class))
+                .putIfAbsent(slot, provider) != null) {
+            throw new IllegalArgumentException("Duplicate cosmetic render provider: " + source + " / " + slot);
+        }
+    }
+
+    public static Function<RenderProvider, List<ModelReplacer.RenderPass>> getRenderPasses(
+            ResourceLocation source, CosmeticSlot slot
+    ) {
+        return RENDER_PASSES.getOrDefault(source, Map.of()).get(slot);
+    }
 
     private static final Map<ResourceLocation, CosplayProvider> head = new HashMap<>();
     private static final Map<ResourceLocation, CosplayProvider> body = new HashMap<>();

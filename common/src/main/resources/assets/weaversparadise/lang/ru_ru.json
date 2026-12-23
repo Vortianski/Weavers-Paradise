@@ -557,5 +557,25 @@
   "weaversparadise.guided.entry.text.wool_shorts": "Шерстяные шорты. Цвет и узор можно изменить в покрасочной бочке с помощью бутилированных красителей и подходящих трафаретов. <br><br>Совместимые зачарования одежды: Выносливость, Странник.",
   "weaversparadise.guided.entry.text.wool_t_shirt": "Шерстяная футболка с короткими рукавами. Цвет и узор можно изменить в покрасочной бочке с помощью бутилированных красителей и подходящих трафаретов.",
   "weaversparadise.guided.entry.text.wool_thigh_highs": "Пара шерстяных чулок. Каждую сторону можно окрасить отдельно в покрасочной бочке. <br><br>Совместимые зачарования одежды: Шумоподавление, Лёгкая поступь, Первопроходец, Странник.",
-  "weaversparadise.guided.entry.text.wool_vest": "Шерстяная жилетка без рукавов. Цвет и узор можно изменить в покрасочной бочке с помощью бутилированных красителей и подходящих трафаретов."
+  "weaversparadise.guided.entry.text.wool_vest": "Шерстяная жилетка без рукавов. Цвет и узор можно изменить в покрасочной бочке с помощью бутилированных красителей и подходящих трафаретов.",
+
+  "weaversparadise.warning.guided": "Для доступа к Руководству ткача необходим Guided API!\n",
+  "weaversparadise.warning.curseforge": "[CurseForge]\n",
+  "weaversparadise.warning.modrinth": "[Modrinth]\n",
+  "weaversparadise.warning.guided.disable": "[Отключить предупреждение]",
+  "weaversparadise.warning.guided.disabled": "Предупреждение о Guided API отключено!",
+  "item.weaversparadise.custom_armor_cosmetics": "Сборная косметика брони",
+  "guided.weaversparadise.weavers_manual": "Руководство ткача",
+  "item.weaversparadise.cosmetic_part.name": "%s - %s",
+  "vortylib.tab.cosmetic_parts": "Части косметики",
+  "weaversparadise.cosmetics.stitching_table": "Изменяется на столе для сшивания косметики",
+  "item.weaversparadise.cosmetic_head": "Голова",
+  "item.weaversparadise.cosmetic_body": "Тело",
+  "item.weaversparadise.cosmetic_legs": "Ноги",
+  "item.weaversparadise.cosmetic_boots": "Ботинки",
+  "item.weaversparadise.cosmetic_additional_head": "Дополнительная часть головы",
+  "item.weaversparadise.cosmetic_additional_body": "Дополнительная часть тела",
+  "item.weaversparadise.cosmetic_additional_legs": "Дополнительная часть ног",
+  "item.weaversparadise.cosmetic_additional_boots": "Дополнительная часть ботинок",
+  "block.weaversparadise.cosmetic_stitching_table": "Стол для сшивания косметики"
 }

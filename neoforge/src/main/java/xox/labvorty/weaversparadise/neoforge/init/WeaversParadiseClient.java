@@ -1,15 +1,21 @@
 package xox.labvorty.weaversparadise.neoforge.init;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
@@ -18,7 +24,10 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
+import xox.labvorty.vortylib.data.text.TextEffects;
 import xox.labvorty.vortylib.utilities.VortyLibCurioUtilities;
+import xox.labvorty.weaversparadise.data.config.CosmeticSkinLayers;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticRegistry;
 import xox.labvorty.weaversparadise.data.model.*;
 import xox.labvorty.weaversparadise.data.registries.ModelCache;
 import xox.labvorty.weaversparadise.data.tooltip_components.DoubleSidedTooltipComponent;
@@ -29,11 +38,9 @@ import xox.labvorty.weaversparadise.data.tooltip_components.client.DoubleSidedCl
 import xox.labvorty.weaversparadise.data.tooltip_components.client.DyeClientTooltipComponent;
 import xox.labvorty.weaversparadise.data.tooltip_components.client.QualityClientTooltipComponent;
 import xox.labvorty.weaversparadise.data.tooltip_components.client.SingleSidedClientTooltipComponent;
-import xox.labvorty.weaversparadise.gui.screen.DyeingBarrelScreen;
-import xox.labvorty.weaversparadise.gui.screen.DyemakingScreen;
-import xox.labvorty.weaversparadise.gui.screen.PlushieSkinScreen;
-import xox.labvorty.weaversparadise.gui.screen.SpinningJennyScreen;
+import xox.labvorty.weaversparadise.gui.screen.*;
 import xox.labvorty.weaversparadise.items.defined.Cape;
+import xox.labvorty.weaversparadise.items.defined.ModelReplacer;
 import xox.labvorty.weaversparadise.items.dye.PigmentItem;
 import xox.labvorty.weaversparadise.neoforge.data.config.ClientConfig;
 import xox.labvorty.weaversparadise.neoforge.gui.screen.ClothcraftingScreen;
@@ -45,10 +52,89 @@ import xox.labvorty.weaversparadise.renderers.curio.*;
 import xox.labvorty.weaversparadise.renderers.entity.HangingFlagEntityRenderer;
 import xox.labvorty.weaversparadise.renderers.layer.*;
 import xox.labvorty.weaversparadise.renderers.utilities.CapeRendering;
+import xox.labvorty.weaversparadise.renderers.utilities.CosmeticPartModels;
 import xox.labvorty.weaversparadise.renderers.utilities.DyeItemColors;
 
 @EventBusSubscriber(value = Dist.CLIENT)
 public class WeaversParadiseClient {
+    @SubscribeEvent
+    public static void clientLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        if (ClientConfig.GUIDED_WARNING.get() && !ModList.get().isLoaded("guided")) {
+            event.getPlayer().sendSystemMessage(
+                    Component.translatable("weaversparadise.warning.guided")
+                            .withStyle(ChatFormatting.GOLD)
+                            .append(
+                                    TextEffects.apply(
+                                            Component.translatable("weaversparadise.warning.curseforge")
+                                                    .withStyle(
+                                                            style -> {
+                                                                return style.withClickEvent(
+                                                                        new ClickEvent(
+                                                                                ClickEvent.Action.OPEN_URL,
+                                                                                "https://www.curseforge.com/minecraft/mc-mods/guided-api"
+                                                                        )
+                                                                );
+                                                            }
+                                                    ),
+                                            "weaversparadise:curseforge"
+                                    )
+                            )
+                            .append(
+                                    TextEffects.apply(
+                                            Component.translatable("weaversparadise.warning.modrinth")
+                                                    .withStyle(
+                                                            style -> {
+                                                                return style.withClickEvent(
+                                                                        new ClickEvent(
+                                                                                ClickEvent.Action.OPEN_URL,
+                                                                                "https://modrinth.com/mod/guided-vortianski"
+                                                                        )
+                                                                );
+                                                            }
+                                                    ),
+                                            "weaversparadise:modrinth"
+                                    )
+                            )
+                            .append(
+                                    TextEffects.apply(
+                                            Component.translatable("weaversparadise.warning.guided.disable")
+                                                    .withStyle(
+                                                            style -> {
+                                                                return style.withClickEvent(
+                                                                        new ClickEvent(
+                                                                                ClickEvent.Action.RUN_COMMAND,
+                                                                                "/weaversparadise disable_guided"
+                                                                        )
+                                                                );
+                                                            }
+                                                    ),
+                                            "weaversparadise:disable"
+                                    )
+                            )
+            );
+        }
+    }
+
+    @SubscribeEvent
+    public static void register(RegisterClientCommandsEvent event) {
+        event.getDispatcher().register(
+                Commands.literal("weaversparadise")
+                        .then(Commands.literal("disable_guided")
+                                .executes(context -> {
+                                    ClientConfig.GUIDED_WARNING.set(false);
+                                    ClientConfig.SPEC.save();
+
+                                    context.getSource().sendSuccess(
+                                            () -> Component.translatable("weaversparadise.warning.guided.disabled").withStyle(ChatFormatting.GRAY),
+                                            false
+                                    );
+
+                                    return 1;
+                                })
+                        )
+        );
+    }
+
     @SubscribeEvent
     public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) manager -> ModelCache.clear());
@@ -258,6 +344,7 @@ public class WeaversParadiseClient {
         event.register(WeaversParadiseMenus.PLUSHIE_SKIN.get(), PlushieSkinScreen::new);
         event.register(WeaversParadiseMenus.DYEMAKING.get(), DyemakingScreen::new);
         event.register(WeaversParadiseMenus.DYEING_BARREL.get(), DyeingBarrelScreen::new);
+        event.register(WeaversParadiseMenus.COSMETIC_STITCHING.get(), CosmeticStitchingScreen::new);
 
     }
 
@@ -265,6 +352,7 @@ public class WeaversParadiseClient {
     public static void registerCurioRenderers(final FMLClientSetupEvent event) {
         ClientConfig.register();
         event.enqueueWork(WeaversParadiseConfigScreen::register);
+        event.enqueueWork(CosmeticPartModels::register);
         event.enqueueWork(() -> {
             CapeRendering.setCapeFinder(entity -> {
                 var match = VortyLibCurioUtilities.findFirstCurioOfType(entity, Cape.class, "cape");
@@ -322,6 +410,12 @@ public class WeaversParadiseClient {
             CuriosRendererRegistry.register(WeaversParadiseItems.COTTON_THIGH_HIGHS.get(), ThighHighsCurioRenderer::new);
             CuriosRendererRegistry.register(WeaversParadiseItems.SILK_THIGH_HIGHS.get(), ThighHighsCurioRenderer::new);
             CuriosRendererRegistry.register(WeaversParadiseItems.WOOL_THIGH_HIGHS.get(), ThighHighsCurioRenderer::new);
+
+            CosmeticSkinLayers.setCosmeticsSlotChecker((entity, slot) -> {
+                VortyLibCurioUtilities.CurioMatch<ModelReplacer> match = VortyLibCurioUtilities.findFirstCurioOfType(entity, ModelReplacer.class);
+
+                return match != null && match.enabled() && CosmeticRegistry.replaces(match.stack(), slot);
+            });
         });
     }
 
@@ -396,6 +490,11 @@ public class WeaversParadiseClient {
         event.register(DyeItemColors::chromaticFruit, WeaversParadiseItems.CHROMATIC_BLOOM_FRUIT.get());
         event.register(DyeItemColors::chromaticDust, WeaversParadiseItems.CHROMATIC_DUST.get());
         event.register((stack, layer) -> layer == 0 ? PigmentItem.getColor(stack) : -1, WeaversParadiseItems.PURE_DYE.get());
+        event.register(
+                (stack, tintIndex) -> tintIndex == 0
+                        ? DyedItemColor.getOrDefault(stack, 0xFFFFFFFF)
+                        : -1,
+                WeaversParadiseItems.LEATHER_GLOVES.get()
+        );
     }
-
 }

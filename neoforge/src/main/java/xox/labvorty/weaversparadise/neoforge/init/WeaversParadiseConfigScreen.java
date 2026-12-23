@@ -18,6 +18,7 @@ public final class WeaversParadiseConfigScreen {
                 .clientConfig(
                         ConfigHolder.builder(ClientConfig.SPEC)
                                 .addBoolean(Component.literal("Version warning"), ClientConfig.VERSION_WARNING, true)
+                                .addBoolean(Component.literal("Guided warning"), ClientConfig.GUIDED_WARNING, true)
                                 .addBoolean(Component.literal("Full armor"), ClientConfig.FULL_ARMOR, false)
                                 .addBoolean(Component.literal("3D Skin Layers compatibility"), ClientConfig.SKIN_LAYERS_COMPATIBILITY, true)
                                 .addItemList(Component.literal("Thigh highs restrictors"), ClientConfig.THIGH_HIGHS_RESTRICTOR, WeaversConfig.COSPLAY_IDS)
@@ -34,6 +35,7 @@ public final class WeaversParadiseConfigScreen {
                                 .addBoolean(Component.literal("Item special abilities"), CommonConfig.ITEM_SPECIAL_ABILITIES, true)
                                 .addDouble(Component.literal("Armor lootbox chance"), CommonConfig.ARMOR_LOOTBOX_CHANCE, 0.05, 0.0, 1.0, 2)
                                 .addDouble(Component.literal("Plushie chance"), CommonConfig.PLUSHIE_CHANCE, 0.05, 0.0, 1.0, 2)
+                                .addBoolean(Component.literal("Give guidebook on first join"), CommonConfig.GIVE_GUIDEBOOK_ON_FIRST_JOIN, true)
                                 .build()
                 )
                 .banner(ResourceLocation.fromNamespaceAndPath("weaversparadise", "textures/gui/weaversparadise.png"), 115, 64)

@@ -1,0 +1,21 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "weaversparadise:item/custom_armor_cosmetics",
+    "layer1": "weaversparadise:item/cosmetic_badge_additional_body"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.375
+      },
+      "model": "weaversparadise:item/cosmetic_parts/additional_body/gabriel"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.5
+      },
+      "model": "weaversparadise:item/cosmetic_parts/additional_body/mikkela"
+    }
+  ]
+}

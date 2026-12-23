@@ -557,5 +557,26 @@
   "weaversparadise.guided.entry.text.wool_shorts": "A pair of wool shorts. Customize its color and pattern in the Dyeing Barrel using bottled dye and compatible stencils. <br><br>Compatible clothing enchantments: Endurance, Wayfarer.",
   "weaversparadise.guided.entry.text.wool_t_shirt": "A wool short-sleeved T-shirt. Customize its color and pattern in the Dyeing Barrel using bottled dye and compatible stencils.",
   "weaversparadise.guided.entry.text.wool_thigh_highs": "A pair of wool thigh highs. Each side can be dyed independently in the Dyeing Barrel. <br><br>Compatible clothing enchantments: Sound Muffler, Surefooted, Trailblazer, Wayfarer.",
-  "weaversparadise.guided.entry.text.wool_vest": "A wool sleeveless vest. Customize its color and pattern in the Dyeing Barrel using bottled dye and compatible stencils."
+  "weaversparadise.guided.entry.text.wool_vest": "A wool sleeveless vest. Customize its color and pattern in the Dyeing Barrel using bottled dye and compatible stencils.",
+
+  "weaversparadise.warning.guided": "Guided API is required to get access to Weavers Manual (guidebook)!\n",
+  "weaversparadise.warning.curseforge": "[CurseForge]\n",
+  "weaversparadise.warning.modrinth": "[Modrinth]\n",
+  "weaversparadise.warning.guided.disable": "[Disable Warning]",
+  "weaversparadise.warning.guided.disabled": "Guided warning is now disabled!",
+
+  "guided.weaversparadise.weavers_manual": "Weavers Manual",
+  "item.weaversparadise.custom_armor_cosmetics": "Custom Armor Cosmetics",
+  "item.weaversparadise.cosmetic_part.name": "%s - %s",
+  "vortylib.tab.cosmetic_parts": "Cosmetic Parts",
+  "weaversparadise.cosmetics.stitching_table": "Modify at the Cosmetic Stitching Table",
+  "item.weaversparadise.cosmetic_head": "Head",
+  "item.weaversparadise.cosmetic_body": "Body",
+  "item.weaversparadise.cosmetic_legs": "Legs",
+  "item.weaversparadise.cosmetic_boots": "Boots",
+  "item.weaversparadise.cosmetic_additional_head": "Additional Head",
+  "item.weaversparadise.cosmetic_additional_body": "Additional Body",
+  "item.weaversparadise.cosmetic_additional_legs": "Additional Legs",
+  "item.weaversparadise.cosmetic_additional_boots": "Additional Boots",
+  "block.weaversparadise.cosmetic_stitching_table": "Cosmetic Stitching Table"
 }

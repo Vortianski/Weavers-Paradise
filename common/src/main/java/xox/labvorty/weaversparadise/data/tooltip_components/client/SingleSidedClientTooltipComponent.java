@@ -54,12 +54,12 @@ public class SingleSidedClientTooltipComponent implements ClientTooltipComponent
 
     @Override
     public int getHeight() {
-        return STAR_ROW_HEIGHT + entries.size() * DYE_ROW_HEIGHT;
+        return (quality >= 0 ? STAR_ROW_HEIGHT : 0) + entries.size() * DYE_ROW_HEIGHT;
     }
 
     @Override
     public int getWidth(Font font) {
-        int max = STAR_ROW_WIDTH;
+        int max = quality >= 0 ? STAR_ROW_WIDTH : 0;
         for (DyeTooltipEntry entry : entries) {
             max = Math.max(max, TEXT_OFFSET + font.width(DyeTooltipData.parse(entry)) + SHADOW_PADDING);
         }
@@ -71,13 +71,15 @@ public class SingleSidedClientTooltipComponent implements ClientTooltipComponent
     public void renderImage(Font font, int x, int y, GuiGraphics guiGraphics) {
         RenderSystem.enableBlend();
 
-        for (int i = 0; i < 5; i++) {
-            int requiredQuality = (i + 1) * 2;
-            ResourceLocation texture = quality >= requiredQuality ? STAR_FULL : quality == requiredQuality - 1 ? STAR_HALF : STAR_EMPTY;
-            guiGraphics.blit(texture, x + i * 9, y, 0, 0, 8, 8, 8, 8);
+        if (quality >= 0) {
+            for (int i = 0; i < 5; i++) {
+                int requiredQuality = (i + 1) * 2;
+                ResourceLocation texture = quality >= requiredQuality ? STAR_FULL : quality == requiredQuality - 1 ? STAR_HALF : STAR_EMPTY;
+                guiGraphics.blit(texture, x + i * 9, y, 0, 0, 8, 8, 8, 8);
+            }
         }
 
-        int offset = STAR_ROW_HEIGHT;
+        int offset = quality >= 0 ? STAR_ROW_HEIGHT : 0;
         for (DyeTooltipEntry entry : entries) {
             DyeType dyeType = DyeTypeRegistry.get(entry.dyeType());
             dyeType.dyeIcon().renderScaled(guiGraphics, x, y + offset, ICON_SIZE, ICON_SIZE);

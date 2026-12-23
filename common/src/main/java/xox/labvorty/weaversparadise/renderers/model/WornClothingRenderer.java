@@ -11,11 +11,13 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 import org.joml.Vector3f;
 import xox.labvorty.weaversparadise.data.config.WeaversConfig;
 import xox.labvorty.weaversparadise.data.model.*;
@@ -31,7 +33,6 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 
 public class WornClothingRenderer {
-
     private static final ResourceLocation LEATHER_GLOVES = ResourceLocation.fromNamespaceAndPath(
             "weaversparadise", "textures/clothing/leather_gloves_clothing.png"
     );
@@ -75,8 +76,7 @@ public class WornClothingRenderer {
         upperwear = new UpperWearModel<>(current.bakeLayer(UpperWearModel.LAYER_LOCATION));
     }
 
-    public void render(ItemStack stack, EntityModel<?> parentModel, PoseStack pose,
-                       MultiBufferSource buffers, int light, LivingEntity entity) {
+    public void render(ItemStack stack, EntityModel<?> parentModel, PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity) {
         if (!(parentModel instanceof HumanoidModel<?> parent)) {
             return;
         }
@@ -125,21 +125,14 @@ public class WornClothingRenderer {
             if (WeaversConfig.restricted(entity, "hand_warmers", EquipmentSlot.CHEST)) {
                 return;
             }
-            VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(buffers,
-                    RenderType.armorCutoutNoCull(LEATHER_GLOVES), stack.hasFoil());
-            ClothingBoneRendering.render(handWarmers.LeftArm, pose, consumer, light, OverlayTexture.NO_OVERLAY,
-                    0xFFFFFFFF, TRANSFORM, entity);
-            ClothingBoneRendering.render(handWarmers.RightArm, pose, consumer, light, OverlayTexture.NO_OVERLAY,
-                    0xFFFFFFFF, TRANSFORM, entity);
+
+            VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(buffers, RenderType.armorCutoutNoCull(LEATHER_GLOVES), stack.hasFoil());
+            ClothingBoneRendering.render(handWarmers.LeftArm, pose, consumer, light, OverlayTexture.NO_OVERLAY, 0xFF000000 | stack.getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(DyedItemColor.LEATHER_COLOR, false)).rgb(), TRANSFORM, entity);
+            ClothingBoneRendering.render(handWarmers.RightArm, pose, consumer, light, OverlayTexture.NO_OVERLAY, 0xFF000000 | stack.getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(DyedItemColor.LEATHER_COLOR, false)).rgb(), TRANSFORM, entity);
         }
     }
 
-    /**
-     * Render over the arm that the animation mod actually drew.
-     * The supplied pose stack is already in the animation mod's render space.
-     */
-    public void renderArm(ItemStack stack, ModelPart source, HumanoidArm arm, boolean slim,
-                          PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity) {
+    public void renderArm(ItemStack stack, ModelPart source, HumanoidArm arm, boolean slim, PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity) {
         if (!isArmClothing(stack)) {
             return;
         }
@@ -168,27 +161,18 @@ public class WornClothingRenderer {
 
         pose.pushPose();
         try {
-            // Use the animated source bone's actual transform exactly once.
-            // No armor-space offsets or copied animation matrices are needed.
             source.translateAndRotate(pose);
 
-            // Our garment cubes are four pixels wide with their centers at
-            // +1 (left) and -1 (right). Slim arms have centers at +/-0.5.
-            // Correct the width difference along the rotating local X axis.
             if (slim) {
                 pose.translate((left ? -0.5F : 0.5F) / 16.0F, 0.0F, 0.0F);
             }
 
-            // Give thin garments a small clearance over the player's second skin
-            // layer. Expand around the cube center, not the shoulder or origin.
             float centerX = (left ? 1.0F : -1.0F) / 16.0F;
             float centerY = 4.0F / 16.0F;
             pose.translate(centerX, centerY, 0.0F);
             pose.scale(1.02F, 1.02F, 1.02F);
             pose.translate(-centerX, -centerY, 0.0F);
 
-            // The pose stack now contains the animated arm transform. The garment
-            // part must remain in local arm space, or that transform is doubled.
             target.setPos(0.0F, 0.0F, 0.0F);
             target.xRot = 0.0F;
             target.yRot = 0.0F;
@@ -205,10 +189,8 @@ public class WornClothingRenderer {
             } else if (stack.getItem() instanceof HandWarmers) {
                 HandWarmersModelRenderer.render(buffers, pose, handWarmers, stack, TRANSFORM, light, entity);
             } else if (!WeaversConfig.restricted(entity, "hand_warmers", EquipmentSlot.CHEST)) {
-                VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(buffers,
-                        RenderType.armorCutoutNoCull(LEATHER_GLOVES), stack.hasFoil());
-                ClothingBoneRendering.render(target, pose, consumer, light, OverlayTexture.NO_OVERLAY,
-                        0xFFFFFFFF, TRANSFORM, entity);
+                VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(buffers, RenderType.armorCutoutNoCull(LEATHER_GLOVES), stack.hasFoil());
+                ClothingBoneRendering.render(target, pose, consumer, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF, TRANSFORM, entity);
             }
         } finally {
             target.loadPose(previousPose);
@@ -223,8 +205,7 @@ public class WornClothingRenderer {
     }
 
     public static boolean isArmClothing(ItemStack stack) {
-        return stack.getItem() instanceof Upperwear || stack.getItem() instanceof HandWarmers
-                || stack.getItem() instanceof LeatherGlovesItem;
+        return stack.getItem() instanceof Upperwear || stack.getItem() instanceof HandWarmers || stack.getItem() instanceof LeatherGlovesItem;
     }
 
     public static boolean isClothing(ItemStack stack) {
@@ -234,10 +215,6 @@ public class WornClothingRenderer {
                 || stack.getItem() instanceof Skirt || stack.getItem() instanceof ChokerAccessoryItem;
     }
 
-    /**
-     * Map the actual garment roots to the conventional humanoid mesh part names.
-     * The skirt is a single waist bone, and choker accessories attach to the body.
-     */
     public Map<ModelPart, String> animationParts() {
         ensureModels();
         Map<ModelPart, String> parts = new IdentityHashMap<>();

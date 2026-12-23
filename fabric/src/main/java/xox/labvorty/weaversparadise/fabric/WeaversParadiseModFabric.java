@@ -7,17 +7,21 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import xox.labvorty.vortylib.VortyLibNetworking;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
+import xox.labvorty.weaversparadise.compat.guided.GuidedCompat;
 import xox.labvorty.weaversparadise.compat.weaversparadise.MigrationHelper;
+import xox.labvorty.weaversparadise.data.config.WeaversConfig;
 import xox.labvorty.weaversparadise.data.network.OpenUpperWearPacket;
 import xox.labvorty.weaversparadise.data.network.PlushieSkinPacket;
 import xox.labvorty.weaversparadise.data.network.TrinketSoundPacket;
@@ -124,6 +128,20 @@ public final class WeaversParadiseModFabric implements ModInitializer {
         if (FabricLoader.getInstance().isModLoaded("punchy")) {
             PunchyClothingCompat.register();
         }
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayer player = handler.player;
+
+            if (!player.getAttachedOrElse(WeaversParadiseAttachments.FIRST_JOIN, true)) {
+                return;
+            }
+
+            if (WeaversConfig.giveGuidebookOnFirstJoin.getAsBoolean() && FabricLoader.getInstance().isModLoaded("guided")) {
+                GuidedCompat.giveGuidebook(player);
+            }
+
+            player.setAttached(WeaversParadiseAttachments.FIRST_JOIN, false);
+        });
     }
 
     private static void registerPlantFeatures() {

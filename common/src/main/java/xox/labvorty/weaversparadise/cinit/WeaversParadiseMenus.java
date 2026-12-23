@@ -11,4 +11,5 @@ public class WeaversParadiseMenus {
     public static Supplier<MenuType<SpinningJennyMenu>> SPINNING_JENNY;
     public static Supplier<MenuType<DyemakingMenu>> DYEMAKING;
     public static Supplier<MenuType<DyeingBarrelMenu>> DYEING_BARREL;
+    public static Supplier<MenuType<CosmeticStitchingMenu>> COSMETIC_STITCHING;
 }

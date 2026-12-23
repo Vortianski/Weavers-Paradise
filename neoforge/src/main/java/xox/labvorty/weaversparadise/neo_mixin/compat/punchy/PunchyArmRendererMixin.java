@@ -13,7 +13,6 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ArmorItem;
@@ -25,6 +24,7 @@ import punchy.client.render.PunchyArmRenderer;
 import punchy.config.PunchyConfig;
 import xox.labvorty.vortylib.utilities.VortyLibCurioUtilities;
 import xox.labvorty.weaversparadise.data.config.WeaversConfig;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticRegistry;
 import xox.labvorty.weaversparadise.items.defined.ModelReplacer;
 
 @Mixin(value = PunchyArmRenderer.class, remap = false)
@@ -62,11 +62,13 @@ public abstract class PunchyArmRendererMixin {
                 && (WeaversConfig.fullArmor.getAsBoolean()
                 || armor.getItem() instanceof ArmorItem item && item.getEquipmentSlot() == EquipmentSlot.CHEST);
 
-        HumanoidModel<?> cosplayModel = replaceArmor ? match.value().bodyModel(player, playerModel) : null;
-        boolean replaced = cosplayModel != null && (left ? cosplayModel.leftArm : cosplayModel.rightArm) != null;
+        ModelReplacer main = replaceArmor ? CosmeticRegistry.resolve(match.stack(), EquipmentSlot.CHEST, false) : null;
+        ModelReplacer extra = replaceArmor ? CosmeticRegistry.resolve(match.stack(), EquipmentSlot.CHEST, true) : null;
 
-        if (!replaced) {
+        if (main == null) {
             original.call(playerModel, player, arm, poseStack, buffers, combinedLight, slim, partialTicks);
+        }
+        if (main == null && extra == null) {
             return;
         }
 
@@ -77,20 +79,23 @@ public abstract class PunchyArmRendererMixin {
             applyArmMeshOffsets(poseStack, left);
             applyFreezeShake(poseStack, player, partialTicks);
 
-            if (replaced) {
-                ModelReplacer replacer = match.value();
-                ResourceLocation texture = replacer.textureForSlot(EquipmentSlot.CHEST);
-                var data = replacer.renderingDataForSlot(EquipmentSlot.CHEST, armor, combinedLight, OverlayTexture.NO_OVERLAY);
-                weaversparadise$renderCosplayArm(cosplayModel, playerArm, left, poseStack, buffers,
-                        replacer.renderTypeForSlot(EquipmentSlot.CHEST, texture), data);
-                if (replacer.shouldRenderAdditionalSlot(EquipmentSlot.CHEST)) {
-                    HumanoidModel<?> additional = replacer.additionalModelForSlot(EquipmentSlot.CHEST, player, playerModel);
-                    if (additional != null) {
-                        var additionalTexture = replacer.additionalTextureForSlot(EquipmentSlot.CHEST);
-                        var additionalData = replacer.additionalRenderingDataForSlot(EquipmentSlot.CHEST, armor, combinedLight, OverlayTexture.NO_OVERLAY);
-                        weaversparadise$renderCosplayArm(additional, playerArm, left, poseStack, buffers,
-                                replacer.additionalRenderTypeForSlot(EquipmentSlot.CHEST, additionalTexture), additionalData);
-                    }
+            if (main != null) {
+                HumanoidModel<?> model = main.modelForSlot(EquipmentSlot.CHEST, player, playerModel);
+                ItemStack part = CosmeticRegistry.renderingStack(match.stack(), EquipmentSlot.CHEST, false);
+                for (ModelReplacer.RenderPass pass : main.renderPasses(EquipmentSlot.CHEST, false,
+                        part, armor, player, combinedLight, OverlayTexture.NO_OVERLAY)) {
+                    weaversparadise$renderCosplayArm(model, playerArm, left, poseStack, buffers,
+                            pass.renderType(), pass.data());
+                }
+            }
+
+            if (extra != null) {
+                HumanoidModel<?> model = extra.additionalModelForSlot(EquipmentSlot.CHEST, player, playerModel);
+                ItemStack part = CosmeticRegistry.renderingStack(match.stack(), EquipmentSlot.CHEST, true);
+                for (ModelReplacer.RenderPass pass : extra.renderPasses(EquipmentSlot.CHEST, true,
+                        part, armor, player, combinedLight, OverlayTexture.NO_OVERLAY)) {
+                    weaversparadise$renderCosplayArm(model, playerArm, left, poseStack, buffers,
+                            pass.renderType(), pass.data());
                 }
             }
 

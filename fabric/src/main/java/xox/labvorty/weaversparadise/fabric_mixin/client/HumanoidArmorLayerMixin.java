@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
@@ -18,7 +17,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xox.labvorty.weaversparadise.data.config.WeaversConfig;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticPreview;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticRegistry;
 import xox.labvorty.weaversparadise.data.registries.ModelCache;
+import xox.labvorty.weaversparadise.items.armor.CustomCosmeticItem;
 import xox.labvorty.weaversparadise.items.defined.ModelReplacer;
 import xox.labvorty.weaversparadise.utilities.TrinketUtilities;
 
@@ -42,26 +44,46 @@ public class HumanoidArmorLayerMixin<T extends LivingEntity, M extends HumanoidM
             float headPitch,
             CallbackInfo ci
     ) {
-        TrinketUtilities.CurioMatch<ModelReplacer> match = TrinketUtilities.findFirstCurioMatch(livingEntity, ModelReplacer.class);
-
-        if (match == null) {
+        ItemStack cosmeticStack = weaversparadise$selectedCosmetic(livingEntity);
+        if (!(cosmeticStack.getItem() instanceof ModelReplacer)) {
             return;
         }
 
-        ModelReplacer replacer = match.value();
+        weaversparadise$renderReplacedPiece(cosmeticStack, poseStack, multiBufferSource, livingEntity, EquipmentSlot.CHEST, packedLight);
+        weaversparadise$renderReplacedPiece(cosmeticStack, poseStack, multiBufferSource, livingEntity, EquipmentSlot.LEGS, packedLight);
+        weaversparadise$renderReplacedPiece(cosmeticStack, poseStack, multiBufferSource, livingEntity, EquipmentSlot.FEET, packedLight);
+        weaversparadise$renderReplacedPiece(cosmeticStack, poseStack, multiBufferSource, livingEntity, EquipmentSlot.HEAD, packedLight);
 
-        weaversparadise$renderReplacedPiece(replacer, poseStack, multiBufferSource, livingEntity, EquipmentSlot.CHEST, packedLight);
-        weaversparadise$renderReplacedPiece(replacer, poseStack, multiBufferSource, livingEntity, EquipmentSlot.LEGS, packedLight);
-        weaversparadise$renderReplacedPiece(replacer, poseStack, multiBufferSource, livingEntity, EquipmentSlot.FEET, packedLight);
-        weaversparadise$renderReplacedPiece(replacer, poseStack, multiBufferSource, livingEntity, EquipmentSlot.HEAD, packedLight);
+        if (!(cosmeticStack.getItem() instanceof CustomCosmeticItem)) {
+            ci.cancel();
+        }
+    }
 
-        ci.cancel();
+    @Inject(method = "renderArmorPiece", at = @At("HEAD"), cancellable = true)
+    private void weaversparadise$skipReplacedMain(
+            PoseStack poseStack, MultiBufferSource buffers, T livingEntity,
+            EquipmentSlot slot, int light, A model, CallbackInfo ci
+    ) {
+        ItemStack stack = weaversparadise$selectedCosmetic(livingEntity);
+        if (stack.getItem() instanceof CustomCosmeticItem
+                && CosmeticRegistry.resolve(stack, slot, false) != null) {
+            ci.cancel();
+        }
+    }
+
+    @Unique
+    private ItemStack weaversparadise$selectedCosmetic(T livingEntity) {
+        ItemStack preview = CosmeticPreview.get(livingEntity);
+        if (preview != null) return preview;
+
+        var match = TrinketUtilities.findFirstCurioMatch(livingEntity, ModelReplacer.class);
+        return match == null ? ItemStack.EMPTY : match.stack();
     }
 
     @SuppressWarnings("unchecked")
     @Unique
     private void weaversparadise$renderReplacedPiece(
-            ModelReplacer modelReplacer,
+            ItemStack cosmeticStack,
             PoseStack poseStack,
             MultiBufferSource multiBufferSource,
             T livingEntity,
@@ -76,83 +98,45 @@ public class HumanoidArmorLayerMixin<T extends LivingEntity, M extends HumanoidM
 
         HumanoidModel<?> parentModel = ((HumanoidArmorLayer<T, M, A>) (Object) this).getParentModel();
 
-        HumanoidModel<?> model = ModelCache.model(
-                modelReplacer.modelId(),
-                equipmentSlot,
-                () -> modelReplacer.modelForSlot(equipmentSlot, livingEntity, parentModel)
-        );
+        ModelReplacer main = CosmeticRegistry.resolve(cosmeticStack, equipmentSlot, false);
+        ModelReplacer additional = CosmeticRegistry.resolve(cosmeticStack, equipmentSlot, true);
 
-        weaversparadise$copyAllProperties(parentModel, model);
-
-        ResourceLocation texture = modelReplacer.textureForSlot(equipmentSlot);
-        RenderType renderType = modelReplacer.renderTypeForSlot(equipmentSlot, texture);
-
-        ModelReplacer.RenderingData renderingData =
-                modelReplacer.renderingDataForSlot(
-                        equipmentSlot,
-                        itemStack,
-                        packedLight,
-                        OverlayTexture.NO_OVERLAY
-                );
-
-        weaversparadise$renderModel(
-                multiBufferSource,
-                renderType,
-                poseStack,
-                (A) model,
-                renderingData
-        );
-
-        boolean renderAdditional = modelReplacer.shouldRenderAdditionalSlot(equipmentSlot);
-
-        if (renderAdditional) {
-            HumanoidModel<?> additionalModel = ModelCache.model(
-                    modelReplacer.modelId(),
-                    equipmentSlot,
-                    () -> modelReplacer.modelForSlot(equipmentSlot, livingEntity, parentModel)
+        if (main != null) {
+            HumanoidModel<?> model = ModelCache.model(
+                    main.modelId(), equipmentSlot,
+                    () -> main.modelForSlot(equipmentSlot, livingEntity, parentModel)
             );
+            weaversparadise$copyAllProperties(parentModel, model);
 
-            weaversparadise$copyAllProperties(parentModel, additionalModel);
+            ItemStack part = CosmeticRegistry.renderingStack(cosmeticStack, equipmentSlot, false);
+            var passes = main.renderPasses(equipmentSlot, false, part, itemStack,
+                    livingEntity, packedLight, OverlayTexture.NO_OVERLAY);
+            for (ModelReplacer.RenderPass pass : passes) {
+                weaversparadise$renderModel(multiBufferSource, pass.renderType(), poseStack, (A) model, pass.data());
+            }
 
-            ResourceLocation additionalTexture =
-                    modelReplacer.additionalTextureForSlot(equipmentSlot);
-
-            RenderType additionalRenderType =
-                    modelReplacer.additionalRenderTypeForSlot(equipmentSlot, additionalTexture);
-
-            ModelReplacer.RenderingData additionalRenderingData =
-                    modelReplacer.additionalRenderingDataForSlot(
-                            equipmentSlot,
-                            itemStack,
-                            packedLight,
-                            OverlayTexture.NO_OVERLAY
-                    );
-
-            weaversparadise$renderModel(
-                    multiBufferSource,
-                    additionalRenderType,
-                    poseStack,
-                    (A) additionalModel,
-                    additionalRenderingData
-            );
-
-            if (!itemStack.isEmpty() && itemStack.isEnchanted()) {
-                weaversparadise$renderGlint(
-                        multiBufferSource,
-                        poseStack,
-                        (A) additionalModel,
-                        additionalRenderingData
-                );
+            if (!passes.isEmpty() && (itemStack.hasFoil() || part.hasFoil())) {
+                weaversparadise$renderGlint(multiBufferSource, poseStack, (A) model, passes.getFirst().data());
             }
         }
 
-        if (!itemStack.isEmpty() && itemStack.isEnchanted()) {
-            weaversparadise$renderGlint(
-                    multiBufferSource,
-                    poseStack,
-                    (A) model,
-                    renderingData
+        if (additional != null) {
+            HumanoidModel<?> model = ModelCache.additionalModel(
+                    additional.modelId(), equipmentSlot,
+                    () -> additional.additionalModelForSlot(equipmentSlot, livingEntity, parentModel)
             );
+            weaversparadise$copyAllProperties(parentModel, model);
+
+            ItemStack part = CosmeticRegistry.renderingStack(cosmeticStack, equipmentSlot, true);
+            var passes = additional.renderPasses(equipmentSlot, true, part, itemStack,
+                    livingEntity, packedLight, OverlayTexture.NO_OVERLAY);
+            for (ModelReplacer.RenderPass pass : passes) {
+                weaversparadise$renderModel(multiBufferSource, pass.renderType(), poseStack, (A) model, pass.data());
+            }
+
+            if (!passes.isEmpty() && (itemStack.hasFoil() || part.hasFoil())) {
+                weaversparadise$renderGlint(multiBufferSource, poseStack, (A) model, passes.getFirst().data());
+            }
         }
     }
 

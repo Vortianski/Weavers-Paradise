@@ -8,6 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
+import xox.labvorty.weaversparadise.data.components.CosmeticPartsData;
 import xox.labvorty.weaversparadise.data.components.DoubleSidedClothingData;
 import xox.labvorty.weaversparadise.data.components.DyeItemData;
 import xox.labvorty.weaversparadise.data.components.SingleSidedClothingData;
@@ -55,7 +56,20 @@ public class WeaversParadiseDataComponents {
                     .networkSynchronized(ByteBufCodecs.INT)
     );
 
+    public static final DataComponentType<CosmeticPartsData> COSMETIC_PARTS = register(
+            "cosmetic_parts", DataComponentType.<CosmeticPartsData>builder()
+                    .persistent(CosmeticPartsData.CODEC)
+                    .networkSynchronized(CosmeticPartsData.STREAM_CODEC)
+    );
+    public static final DataComponentType<ResourceLocation> COSMETIC_SOURCE = register(
+            "cosmetic_source", DataComponentType.<ResourceLocation>builder()
+                    .persistent(ResourceLocation.CODEC)
+                    .networkSynchronized(ResourceLocation.STREAM_CODEC)
+    );
+
     public static void register() {
+        WeaversParadiseComponents.COSMETIC_PARTS = () -> COSMETIC_PARTS;
+        WeaversParadiseComponents.COSMETIC_SOURCE = () -> COSMETIC_SOURCE;
         WeaversParadiseComponents.DYE_USES = () -> DYE_USES;
 
         WeaversParadiseComponents.QUALITY = () -> QUALITY;

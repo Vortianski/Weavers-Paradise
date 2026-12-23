@@ -4,25 +4,28 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "client": [
-    "client.PlayerModelMixin",
-    "client.GuiGraphicsMixin",
-    "client.KeyMappingMixin",
     "client.CapeLayerMixin",
     "client.ElytraLayerMixin",
-    "client.PlayerRendererMixin",
-    "client.HumanoidModelMixin"
+    "client.GuiGraphicsMixin",
+    "client.HumanoidModelMixin",
+    "client.ItemPropertiesMixin",
+    "client.ItemRendererMixin",
+    "client.KeyMappingMixin",
+    "client.ModelPartMixin",
+    "client.PlayerModelMixin",
+    "client.PlayerRendererMixin"
   ],
   "mixins": [
-    "ShapedRecipeMixin",
-    "LivingEntityMixin",
-    "EntityMixin",
-    "ItemMixin",
-    "PlayerMixin",
-    "ServerPlayerMixin",
-    "FarmBlockMixin",
-    "TurtleEggBlockMixin",
     "AbstractArrowMixin",
-    "SculkSensorEnchantmentMixin"
+    "EntityMixin",
+    "FarmBlockMixin",
+    "ItemMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "SculkSensorEnchantmentMixin",
+    "ServerPlayerMixin",
+    "ShapedRecipeMixin",
+    "TurtleEggBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

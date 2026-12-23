@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "weaversparadise:item/custom_armor_cosmetics",
+    "layer1": "weaversparadise:item/cosmetic_badge_additional_boots"
+  }
+}

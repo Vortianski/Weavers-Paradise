@@ -1,9 +1,14 @@
 package xox.labvorty.weaversparadise.data.config;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticPreview;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticRegistry;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticSlot;
+import xox.labvorty.weaversparadise.items.armor.CustomCosmeticItem;
 import xox.labvorty.weaversparadise.items.defined.DoubleSidedClothingItem;
 import xox.labvorty.weaversparadise.items.defined.ModelReplacer;
 import xox.labvorty.weaversparadise.items.defined.SingleSidedClothingItem;
@@ -23,6 +28,8 @@ public final class WeaversConfig {
     public static BooleanSupplier fullArmor = () -> false;
     public static BooleanSupplier skinLayers = () -> false;
     public static Map<String, Supplier<List<? extends String>>> restrictors = Map.of();
+    public static BooleanSupplier guidedWarning = () -> true;
+    public static BooleanSupplier giveGuidebookOnFirstJoin = () -> true;
 
     public static boolean restricted(LivingEntity entity, String type, EquipmentSlot slot) {
         if (entity == null || !restrictors.containsKey(type)) {
@@ -36,7 +43,13 @@ public final class WeaversConfig {
             return true;
         }
 
+        ItemStack preview = CosmeticPreview.get(entity);
+        if (preview != null && matches(entity, preview, ids, slot)) {
+            return true;
+        }
+
         for (ItemStack equipped : EquipmentItems.all(entity)) {
+            if (preview != null && equipped.getItem() instanceof ModelReplacer) continue;
             if (matches(entity, equipped, ids, slot)) {
                 return true;
             }
@@ -45,9 +58,22 @@ public final class WeaversConfig {
     }
 
     private static boolean matches(LivingEntity entity, ItemStack stack, List<? extends String> ids, EquipmentSlot slot) {
-        if (stack.isEmpty() || !ids.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())) {
-            return false;
+        if (stack.isEmpty()) return false;
+        boolean restricted = ids.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        if (stack.getItem() instanceof CustomCosmeticItem) {
+            for (boolean additional : new boolean[]{false, true}) {
+                CosmeticSlot part = CosmeticSlot.of(slot, additional);
+                ResourceLocation source = CosmeticRegistry.data(stack).parts().get(part);
+                if (CosmeticRegistry.hasPart(source, part)) {
+                    ItemStack piece = CosmeticRegistry.data(stack).partStack(part);
+                    if (ids.contains(CosmeticRegistry.itemId(source).toString())
+                            || (!piece.isEmpty() && ids.contains(BuiltInRegistries.ITEM.getKey(piece.getItem()).toString()))) {
+                        restricted = true;
+                    }
+                }
+            }
         }
+        if (!restricted) return false;
         if (!(stack.getItem() instanceof ModelReplacer)) {
             return true;
         }

@@ -9,6 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 public interface ModelReplacer {
@@ -176,6 +177,19 @@ public interface ModelReplacer {
             default -> RenderType.entityTranslucent(resourceLocation);
         };
     }
+    /**
+     * Resolve all passes for a single part. The part is the cosmetic's own stack;
+     * armor is the underlying armor stack, retained for legacy providers.
+     */
+    default List<RenderPass> renderPasses(EquipmentSlot slot, boolean additional, ItemStack part,
+                                          ItemStack armor, LivingEntity entity, int light, int overlay) {
+        ResourceLocation texture = additional ? additionalTextureForSlot(slot) : textureForSlot(slot);
+        RenderType type = additional ? additionalRenderTypeForSlot(slot, texture) : renderTypeForSlot(slot, texture);
+        RenderingData data = additional ? additionalRenderingDataForSlot(slot, armor, light, overlay)
+                : renderingDataForSlot(slot, armor, light, overlay);
+        return type == null || data == null ? List.of() : List.of(new RenderPass(type, data));
+    }
+
     default ResourceLocation modelId() {
         return null;
     }
@@ -198,4 +212,6 @@ public interface ModelReplacer {
     }
 
     record RenderingData(int color, int light, int overlay) {}
+
+    record RenderPass(RenderType renderType, RenderingData data) {}
 }

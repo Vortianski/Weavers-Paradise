@@ -10,26 +10,25 @@ import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.ClientHooks;
-import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import xox.labvorty.vortylib.utilities.VortyLibCurioUtilities;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticPreview;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticRegistry;
 import xox.labvorty.weaversparadise.items.defined.ModelReplacer;
 import xox.labvorty.weaversparadise.neoforge.compat.epic_fight.AdditionalCosplayMeshCache;
-import yesman.epicfight.api.client.event.types.render.AnimatedArmorTextureEvent;
 import yesman.epicfight.api.client.model.Mesh;
 import yesman.epicfight.api.client.model.SkinnedMesh;
 import yesman.epicfight.api.client.model.transformer.HumanoidModelBaker;
 import yesman.epicfight.api.model.Armature;
-import yesman.epicfight.api.utils.ColorUtil;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
 import yesman.epicfight.client.mesh.HumanoidMesh;
 import yesman.epicfight.client.renderer.patched.layer.WearableItemLayer;
@@ -56,12 +55,12 @@ public class WearableItemLayerMixin {
             LivingEntity livingEntity,
             @Local(argsOnly = true) EquipmentSlot slot
     ) {
-        VortyLibCurioUtilities.CurioMatch<ModelReplacer> match = VortyLibCurioUtilities.findFirstCurioOfType(livingEntity, ModelReplacer.class);
-        if (match == null) {
+        ModelReplacer main = CosmeticRegistry.resolve(weaversparadise$selectedCosmetic(livingEntity), slot, false);
+        if (main == null) {
             return armorItemKey;
         }
 
-        ResourceLocation cosplayItemKey = BuiltInRegistries.ITEM.getKey(match.stack().getItem());
+        ResourceLocation cosplayItemKey = main.modelId();
         return ResourceLocation.fromNamespaceAndPath(
                 cosplayItemKey.getNamespace(),
                 "epicfight_cosplay/" + cosplayItemKey.getPath() + "/" + slot.getName()
@@ -77,9 +76,11 @@ public class WearableItemLayerMixin {
     )
     private Optional<Skill.Resource> weaversparadise$skipEpicFightArmorOverrideForCosplay(
             Optional<Skill.Resource> epicFightArmorModel,
-            @Local(argsOnly = true) LivingEntity livingEntity
+            @Local(argsOnly = true) LivingEntity livingEntity,
+            @Local(argsOnly = true) EquipmentSlot slot
     ) {
-        return VortyLibCurioUtilities.findFirstCurioOfType(livingEntity, ModelReplacer.class) != null ? Optional.empty() : epicFightArmorModel;
+        return CosmeticRegistry.resolve(weaversparadise$selectedCosmetic(livingEntity), slot, false) != null
+                ? Optional.empty() : epicFightArmorModel;
     }
 
     @Redirect(
@@ -101,30 +102,14 @@ public class WearableItemLayerMixin {
             HumanoidModel<?> defaultArmorModel,
             HumanoidMesh humanoidMesh
     ) {
-        if (VortyLibCurioUtilities.findFirstCurioOfType(livingEntity, ModelReplacer.class) != null && selectedArmorModel instanceof HumanoidModel<?> cosplayModel) {
+        if (CosmeticRegistry.resolve(weaversparadise$selectedCosmetic(livingEntity), slot, false) != null
+                && selectedArmorModel instanceof HumanoidModel<?> cosplayModel) {
             return HumanoidModelBaker.VANILLA_TRANSFORMER.transformArmorModel(cosplayModel);
         }
 
         return HumanoidModelBaker.bakeArmor(
                 livingEntity, itemStack, armorItem, slot, entityArmorModel,
                 selectedArmorModel, defaultArmorModel, humanoidMesh);
-    }
-
-    @Redirect(
-            method = "renderLayer(Lyesman/epicfight/world/capabilities/entitypatch/LivingEntityPatch;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/layers/HumanoidArmorLayer;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I[Lyesman/epicfight/api/utils/math/OpenMatrix4f;FFFF)V",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lyesman/epicfight/api/client/event/types/render/AnimatedArmorTextureEvent;getResultLocation()Lnet/minecraft/resources/ResourceLocation;"
-            ),
-            remap = false
-    )
-    private ResourceLocation weaversparadise$useCosplayTexture(AnimatedArmorTextureEvent event) {
-        VortyLibCurioUtilities.CurioMatch<ModelReplacer> match = VortyLibCurioUtilities.findFirstCurioOfType(event.getLivingEntity(), ModelReplacer.class);
-        if (match != null) {
-            return match.value().textureForSlot(event.getEquipmentSlot());
-        }
-
-        return event.getResultLocation();
     }
 
     @Redirect(
@@ -152,12 +137,12 @@ public class WearableItemLayerMixin {
             float f3,
             float f4
     ) {
-        VortyLibCurioUtilities.CurioMatch<ModelReplacer> match = VortyLibCurioUtilities.findFirstCurioOfType(livingEntity, ModelReplacer.class);
-        if (match == null) {
+        ModelReplacer main = CosmeticRegistry.resolve(weaversparadise$selectedCosmetic(livingEntity), slot, false);
+        if (main == null) {
             return ClientHooks.getArmorModel(livingEntity, itemStack, slot, defaultModel);
         }
 
-        HumanoidModel<?> cosplayModel = match.value().modelForSlot(slot, livingEntity, defaultModel);
+        HumanoidModel<?> cosplayModel = main.modelForSlot(slot, livingEntity, defaultModel);
         ClientHooks.copyModelProperties(defaultModel, cosplayModel);
         return cosplayModel;
     }
@@ -200,34 +185,56 @@ public class WearableItemLayerMixin {
             @Local(index = 19) ArmorItem armorItem,
             @Local(index = 21) HumanoidModel<?> defaultModel
     ) {
-        original.call(wearableItemLayer, poseStack, buffer, packedLight, armorMesh, armature,
-                red, green, blue, texture, poseMatrices);
-
-        if (materialLayerIndex != 0) {
-            return;
+        ItemStack cosmetic = weaversparadise$selectedCosmetic(livingEntity);
+        ModelReplacer main = CosmeticRegistry.resolve(cosmetic, slot, false);
+        if (main == null) {
+            original.call(wearableItemLayer, poseStack, buffer, packedLight, armorMesh, armature,
+                    red, green, blue, texture, poseMatrices);
+        } else if (materialLayerIndex == 0) {
+            ItemStack part = CosmeticRegistry.renderingStack(cosmetic, slot, false);
+            var passes = main.renderPasses(slot, false, part, itemStack, livingEntity,
+                    packedLight, OverlayTexture.NO_OVERLAY);
+            for (ModelReplacer.RenderPass pass : passes) {
+                weaversparadise$drawPass(armorMesh, pass, poseStack, buffer, armature, poseMatrices);
+            }
         }
 
-        VortyLibCurioUtilities.CurioMatch<ModelReplacer> match = VortyLibCurioUtilities.findFirstCurioOfType(livingEntity, ModelReplacer.class);
-        if (match == null) {
-            return;
-        }
+        if (materialLayerIndex != 0) return;
 
-        HumanoidModel<?> additionalModel = match.value().additionalModelForSlot(slot, livingEntity, defaultModel);
-        if (additionalModel == null) {
-            return;
-        }
+        ModelReplacer extra = CosmeticRegistry.resolve(cosmetic, slot, true);
+        if (extra == null) return;
 
-        SkinnedMesh additionalMesh = AdditionalCosplayMeshCache.getOrBake(match.stack().getItem(), slot, additionalModel);
-        ResourceLocation additionalTexture = match.value().additionalTextureForSlot(slot);
-        var renderType = match.value().additionalRenderTypeForSlot(slot, additionalTexture);
-        if (renderType == null) {
-            return;
-        }
+        HumanoidModel<?> additionalModel = extra.additionalModelForSlot(slot, livingEntity, defaultModel);
+        if (additionalModel == null) return;
 
-        var renderingData = match.value().additionalRenderingDataForSlot(
-                slot, itemStack, packedLight, OverlayTexture.NO_OVERLAY);
-        Vector4f color = ColorUtil.unpackToARGBF(renderingData.color());
-        additionalMesh.draw(poseStack, buffer, renderType, Mesh.DrawingFunction.NEW_ENTITY,
-                renderingData.light(), color.x, color.y, color.z, color.w, renderingData.overlay(), armature, poseMatrices);
+        SkinnedMesh additionalMesh = AdditionalCosplayMeshCache.getOrBake(extra.modelId(), slot, additionalModel);
+        ItemStack part = CosmeticRegistry.renderingStack(cosmetic, slot, true);
+        for (ModelReplacer.RenderPass pass : extra.renderPasses(slot, true, part, itemStack, livingEntity,
+                packedLight, OverlayTexture.NO_OVERLAY)) {
+            weaversparadise$drawPass(additionalMesh, pass, poseStack, buffer, armature, poseMatrices);
+        }
+    }
+
+    @Unique
+    private void weaversparadise$drawPass(SkinnedMesh mesh, ModelReplacer.RenderPass pass,
+                                          PoseStack poseStack, MultiBufferSource buffer,
+                                          Armature armature, OpenMatrix4f[] poseMatrices) {
+        ModelReplacer.RenderingData data = pass.data();
+        int color = data.color();
+        float red = ((color >>> 16) & 255) / 255.0F;
+        float green = ((color >>> 8) & 255) / 255.0F;
+        float blue = (color & 255) / 255.0F;
+        float alpha = (color >>> 24) / 255.0F;
+        mesh.draw(poseStack, buffer, pass.renderType(), Mesh.DrawingFunction.NEW_ENTITY,
+                data.light(), red, green, blue, alpha, data.overlay(), armature, poseMatrices);
+    }
+
+    @Unique
+    private ItemStack weaversparadise$selectedCosmetic(LivingEntity entity) {
+        ItemStack preview = CosmeticPreview.get(entity);
+        if (preview != null) return preview;
+
+        var match = VortyLibCurioUtilities.findFirstCurioOfType(entity, ModelReplacer.class);
+        return match == null || !match.enabled() ? ItemStack.EMPTY : match.stack();
     }
 }

@@ -61,14 +61,14 @@ public class PlushieSkinMenu extends AbstractContainerMenu {
         status.set(1);
         broadcastChanges();
         ResolvableProfile requested = new ResolvableProfile(Optional.of(username), Optional.empty(), new PropertyMap());
-        var previous = plushie.getProfile();
+        long previous = plushie.getProfileRevision();
         requested.resolve().copy().orTimeout(15, TimeUnit.SECONDS).whenComplete((resolved, failure) ->
                 player.getServer().execute(() -> {
                     if (player.containerMenu != this || !stillValid(player)) {
                         return;
                     }
                     if (failure != null || resolved == null || resolved.id().isEmpty()
-                            || !resolved.isResolved() || plushie.getProfile() != previous) {
+                            || !resolved.isResolved() || plushie.getProfileRevision() != previous) {
                         status.set(2);
                         broadcastChanges();
                         return;

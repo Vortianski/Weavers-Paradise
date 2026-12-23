@@ -72,7 +72,7 @@ dependencies {
     modImplementation "dev.emi:trinkets:$rootProject.trinkets_version"
 
     // Guided
-    modImplementation "xox.labvorty.guided:guided-fabric:1.2.1"
+    modCompileOnly "xox.labvorty.guided:guided-fabric:1.2.2"
 
     // EMI
     modCompileOnly "curse.maven:emi-580555:8081407"

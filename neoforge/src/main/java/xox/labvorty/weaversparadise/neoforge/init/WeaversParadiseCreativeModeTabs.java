@@ -15,6 +15,7 @@ import xox.labvorty.weaversparadise.data.components.ClothingSideData;
 import xox.labvorty.weaversparadise.data.components.DoubleSidedClothingData;
 import xox.labvorty.weaversparadise.data.components.DyeItemData;
 import xox.labvorty.weaversparadise.data.components.SingleSidedClothingData;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticRegistry;
 import xox.labvorty.weaversparadise.data.registries.utilities.WeaversUtilities;
 import xox.labvorty.weaversparadise.items.clothing.misc.ChokerAccessoryItem;
 import xox.labvorty.weaversparadise.items.defined.DoubleSidedBlockItem;
@@ -396,6 +397,11 @@ public class WeaversParadiseCreativeModeTabs {
                             )
                     )
                     .addGroup(
+                            "cosmetic_parts",
+                            CosmeticRegistry.partVariants().getFirst(),
+                            CosmeticRegistry.partVariants()
+                    )
+                    .addGroup(
                             "armor_cosmetics",
                             WeaversParadiseItems.ASTOLFO_COSMETICS.get().getDefaultInstance(),
                             WeaversUtilities.getArmorCosmetics()
@@ -593,6 +599,7 @@ public class WeaversParadiseCreativeModeTabs {
                             WeaversParadiseItems.SPINNING_JENNY.get().getDefaultInstance(),
                             WeaversParadiseItems.DYEMAKING.get().getDefaultInstance(),
                             WeaversParadiseItems.DYEING_BARREL.get().getDefaultInstance(),
+                            WeaversParadiseItems.COSMETIC_STITCHING_TABLE.get().getDefaultInstance(),
                             WeaversParadiseItems.MORTAR_AND_PESTLE.get().getDefaultInstance(),
                             WeaversParadiseItems.PESTLE.get().getDefaultInstance(),
                             WeaversParadiseItems.NEEDLE.get().getDefaultInstance(),

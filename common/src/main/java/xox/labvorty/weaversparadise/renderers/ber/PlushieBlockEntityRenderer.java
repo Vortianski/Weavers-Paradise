@@ -1,25 +1,20 @@
 package xox.labvorty.weaversparadise.renderers.ber;
 
-import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.client.resources.SkinManager;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.component.ResolvableProfile;
 import org.jetbrains.annotations.NotNull;
 import xox.labvorty.weaversparadise.block.PlushieBlock;
 import xox.labvorty.weaversparadise.block.entities.PlushieBlockEntity;
 import xox.labvorty.weaversparadise.data.model.SlimPlushieModel;
 import xox.labvorty.weaversparadise.data.model.WidePlushieModel;
-
-import java.util.UUID;
+import xox.labvorty.weaversparadise.renderers.utilities.PlushieSkinCache;
 
 public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBlockEntity> {
     private final SlimPlushieModel<?> slimPlushieModel;
@@ -39,12 +34,7 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
             int packedLight,
             int packedOverlay
     ) {
-        ResolvableProfile profile = blockEntity.getProfile();
-        if (profile == null) profile = new ResolvableProfile(new GameProfile(new UUID(0, 0), "Steve"));
-
-        Minecraft minecraft = Minecraft.getInstance();
-        SkinManager skinManager = minecraft.getSkinManager();
-        PlayerSkin skin = skinManager.getInsecureSkin(profile.gameProfile());
+        PlayerSkin skin = PlushieSkinCache.get(blockEntity.getProfile());
 
         ResourceLocation skinTexture = skin.texture();
         PlayerSkin.Model model = skin.model();

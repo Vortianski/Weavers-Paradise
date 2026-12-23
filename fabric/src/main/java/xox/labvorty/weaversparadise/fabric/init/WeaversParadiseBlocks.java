@@ -40,6 +40,11 @@ public class WeaversParadiseBlocks {
     public static final Block DYEMAKING = register("dyemaking_block", new DyemakingBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1.0f).noOcclusion()));
     public static final Block DYEING_BARREL = register("dyeing_barrel", new DyeingBarrelBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1.0f).noOcclusion()));
 
+    public static final Block COSMETIC_STITCHING_TABLE = register(
+            "cosmetic_stitching_table",
+            new CosmeticStitchingTableBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0F))
+    );
+
     public static Block register(String name, Block block) {
         return Registry.register(
                 BuiltInRegistries.BLOCK,

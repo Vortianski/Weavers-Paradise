@@ -557,5 +557,25 @@
   "weaversparadise.guided.entry.text.wool_shorts": "Вовняні шорти. Колір і візерунок можна змінити в бочці для фарбування за допомогою бутильованих барвників і відповідних трафаретів. <br><br>Сумісні зачарування одягу: Витривалість, Мандрівник.",
   "weaversparadise.guided.entry.text.wool_t_shirt": "Вовняна футболка з короткими рукавами. Колір і візерунок можна змінити в бочці для фарбування за допомогою бутильованих барвників і відповідних трафаретів.",
   "weaversparadise.guided.entry.text.wool_thigh_highs": "Пара вовняних панчіх. Кожну сторону можна пофарбувати окремо в бочці для фарбування. <br><br>Сумісні зачарування одягу: Шумогасіння, Легка хода, Першопрохідник, Мандрівник.",
-  "weaversparadise.guided.entry.text.wool_vest": "Вовняна жилетка без рукавів. Колір і візерунок можна змінити в бочці для фарбування за допомогою бутильованих барвників і відповідних трафаретів."
+  "weaversparadise.guided.entry.text.wool_vest": "Вовняна жилетка без рукавів. Колір і візерунок можна змінити в бочці для фарбування за допомогою бутильованих барвників і відповідних трафаретів.",
+
+  "weaversparadise.warning.guided": "Для доступу до Посібника ткача необхідний Guided API!\n",
+  "weaversparadise.warning.curseforge": "[CurseForge]\n",
+  "weaversparadise.warning.modrinth": "[Modrinth]\n",
+  "weaversparadise.warning.guided.disable": "[Вимкнути попередження]",
+  "weaversparadise.warning.guided.disabled": "Попередження про Guided API вимкнено!",
+  "item.weaversparadise.custom_armor_cosmetics": "Збірна косметика броні",
+  "guided.weaversparadise.weavers_manual": "Посібник ткача",
+  "item.weaversparadise.cosmetic_part.name": "%s - %s",
+  "vortylib.tab.cosmetic_parts": "Частини косметики",
+  "weaversparadise.cosmetics.stitching_table": "Змінюється на столі для зшивання косметики",
+  "item.weaversparadise.cosmetic_head": "Голова",
+  "item.weaversparadise.cosmetic_body": "Тіло",
+  "item.weaversparadise.cosmetic_legs": "Ноги",
+  "item.weaversparadise.cosmetic_boots": "Черевики",
+  "item.weaversparadise.cosmetic_additional_head": "Додаткова частина голови",
+  "item.weaversparadise.cosmetic_additional_body": "Додаткова частина тіла",
+  "item.weaversparadise.cosmetic_additional_legs": "Додаткова частина ніг",
+  "item.weaversparadise.cosmetic_additional_boots": "Додаткова частина черевиків",
+  "block.weaversparadise.cosmetic_stitching_table": "Стіл для зшивання косметики"
 }

@@ -18,11 +18,16 @@ public final class CommonConfigFabric {
             .comment("Chance for a plushie to spawn in chest loot")
             .defineInRange("plushieChance", 0.05, 0.0, 1.0);
 
+    public static final ModConfigSpec.ConfigValue<Boolean> GIVE_GUIDEBOOK_ON_FIRST_JOIN = BUILDER
+            .comment("Whether players receive the Weavers Manual when joining a world for the first time")
+            .define("giveGuidebookOnFirstJoin", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build("weaversparadise", "weaversparadise-common.toml");
 
     public static void register() {
         WeaversConfig.itemAbilities = ITEM_SPECIAL_ABILITIES::get;
         WeaversConfig.armorLootboxChance = ARMOR_LOOTBOX_CHANCE::get;
         WeaversConfig.plushieChance = PLUSHIE_CHANCE::get;
+        WeaversConfig.giveGuidebookOnFirstJoin = GIVE_GUIDEBOOK_ON_FIRST_JOIN::get;
     }
 }

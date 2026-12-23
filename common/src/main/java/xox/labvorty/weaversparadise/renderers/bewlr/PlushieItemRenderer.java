@@ -1,25 +1,22 @@
 package xox.labvorty.weaversparadise.renderers.bewlr;
 
-import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.client.resources.SkinManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ResolvableProfile;
 import org.jetbrains.annotations.NotNull;
 import xox.labvorty.weaversparadise.data.model.SlimPlushieModel;
 import xox.labvorty.weaversparadise.data.model.WidePlushieModel;
 import xox.labvorty.weaversparadise.items.misc.PlushieItem;
+import xox.labvorty.weaversparadise.renderers.utilities.PlushieSkinCache;
 
 public class PlushieItemRenderer extends BlockEntityWithoutLevelRenderer {
     private final SlimPlushieModel<?> slimPlushieModel;
@@ -135,16 +132,7 @@ public class PlushieItemRenderer extends BlockEntityWithoutLevelRenderer {
             }
         }
 
-        Minecraft minecraft = Minecraft.getInstance();
-
-        ResolvableProfile resolvableProfile = plushieItem.getProfile(stack);
-        if (resolvableProfile == null) {
-            return;
-        }
-
-        GameProfile gameProfile = resolvableProfile.gameProfile();
-        SkinManager skinManager = minecraft.getSkinManager();
-        PlayerSkin skin = skinManager.getInsecureSkin(gameProfile);
+        PlayerSkin skin = PlushieSkinCache.get(plushieItem.getProfile(stack));
 
         ResourceLocation skinTexture = skin.texture();
         PlayerSkin.Model model = skin.model();

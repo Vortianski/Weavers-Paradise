@@ -22,10 +22,16 @@ public class WeaversParadiseMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<DyemakingMenu>> DYEMAKING = MENUS.register("dyemaking", () -> new MenuType<>(DyemakingMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<DyeingBarrelMenu>> DYEING_BARREL = MENUS.register("dyeing", () -> new MenuType<>(DyeingBarrelMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<CosmeticStitchingMenu>> COSMETIC_STITCHING = MENUS.register(
+            "cosmetic_stitching",
+            () -> new MenuType<>(CosmeticStitchingMenu::new, FeatureFlags.DEFAULT_FLAGS)
+    );
+
     public static void register(IEventBus modEventBus) {
         xox.labvorty.weaversparadise.cinit.WeaversParadiseMenus.PLUSHIE_SKIN = PLUSHIE_SKIN;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseMenus.SPINNING_JENNY = SPINNING_JENNY;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseMenus.DYEMAKING = DYEMAKING;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseMenus.COSMETIC_STITCHING = COSMETIC_STITCHING;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseMenus.DYEING_BARREL = DYEING_BARREL;
 
         MENUS.register(modEventBus);

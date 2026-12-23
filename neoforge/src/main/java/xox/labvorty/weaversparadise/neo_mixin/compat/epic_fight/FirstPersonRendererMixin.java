@@ -14,6 +14,7 @@ import net.minecraft.world.item.ArmorItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import xox.labvorty.vortylib.utilities.VortyLibCurioUtilities;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticRegistry;
 import xox.labvorty.weaversparadise.items.defined.ModelReplacer;
 import xox.labvorty.weaversparadise.neoforge.compat.epic_fight.EpicFightClothingRenderer;
 import yesman.epicfight.api.client.model.SkinnedMesh;
@@ -40,6 +41,7 @@ public abstract class FirstPersonRendererMixin {
     ) {
         var match = VortyLibCurioUtilities.findFirstCurioOfType(player, ModelReplacer.class);
         boolean replacesChest = match != null && match.enabled()
+                && CosmeticRegistry.replaces(match.stack(), EquipmentSlot.CHEST)
                 && player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem armor
                 && armor.getEquipmentSlot() == EquipmentSlot.CHEST;
 

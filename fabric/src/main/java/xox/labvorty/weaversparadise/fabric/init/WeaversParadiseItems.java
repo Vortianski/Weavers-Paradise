@@ -9,10 +9,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.Rarity;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticSlot;
 import xox.labvorty.weaversparadise.fabric.items.ArmorLootboxItemFabric;
 import xox.labvorty.weaversparadise.fabric.items.CottonBollItem;
 import xox.labvorty.weaversparadise.fabric.items.MortarAndPestleItem;
 import xox.labvorty.weaversparadise.fabric.items.WeaversShearsItem;
+import xox.labvorty.weaversparadise.items.armor.CosmeticPartItem;
+import xox.labvorty.weaversparadise.items.armor.CustomCosmeticItem;
 import xox.labvorty.weaversparadise.items.armor.RegistryCosmeticItem;
 import xox.labvorty.weaversparadise.items.clothing.cap.CapItem;
 import xox.labvorty.weaversparadise.items.clothing.cape.CottonCapeItem;
@@ -177,6 +180,15 @@ public class WeaversParadiseItems {
     public static final Item BOTTLED_DYE = register("bottled_dye", new BottledDyeItem());
 
     // Model Replacers
+    public static final Item COSMETIC_HEAD = register("cosmetic_head", new CosmeticPartItem(CosmeticSlot.HEAD));
+    public static final Item COSMETIC_BODY = register("cosmetic_body", new CosmeticPartItem(CosmeticSlot.BODY));
+    public static final Item COSMETIC_LEGS = register("cosmetic_legs", new CosmeticPartItem(CosmeticSlot.LEGS));
+    public static final Item COSMETIC_BOOTS = register("cosmetic_boots", new CosmeticPartItem(CosmeticSlot.BOOTS));
+    public static final Item COSMETIC_ADDITIONAL_HEAD = register("cosmetic_additional_head", new CosmeticPartItem(CosmeticSlot.ADDITIONAL_HEAD));
+    public static final Item COSMETIC_ADDITIONAL_BODY = register("cosmetic_additional_body", new CosmeticPartItem(CosmeticSlot.ADDITIONAL_BODY));
+    public static final Item COSMETIC_ADDITIONAL_LEGS = register("cosmetic_additional_legs", new CosmeticPartItem(CosmeticSlot.ADDITIONAL_LEGS));
+    public static final Item COSMETIC_ADDITIONAL_BOOTS = register("cosmetic_additional_boots", new CosmeticPartItem(CosmeticSlot.ADDITIONAL_BOOTS));
+    public static final Item CUSTOM_ARMOR_COSMETICS = register("custom_armor_cosmetics", new CustomCosmeticItem());
     public static final Item ASTOLFO_COSMETICS = register("astolfo_cosmetics", new RegistryCosmeticItem(ResourceLocation.fromNamespaceAndPath(WeaversParadiseMod.MOD_ID, "astolfo")));
     public static final Item BRIDGET_COSMETICS = register("bridget_cosmetics", new RegistryCosmeticItem(ResourceLocation.fromNamespaceAndPath(WeaversParadiseMod.MOD_ID, "bridget")));
     public static final Item FELIX_COSMETICS = register("felix_cosmetics", new RegistryCosmeticItem(ResourceLocation.fromNamespaceAndPath(WeaversParadiseMod.MOD_ID, "felix")));
@@ -225,6 +237,7 @@ public class WeaversParadiseItems {
 
     public static final Item SPINNING_JENNY = register("spinning_jenny", new BlockItem(WeaversParadiseBlocks.SPINNING_JENNY, new Item.Properties()));
     public static final Item DYEMAKING = register("dyemaking_block", new BlockItem(WeaversParadiseBlocks.DYEMAKING, new Item.Properties()));
+    public static final Item COSMETIC_STITCHING_TABLE = register("cosmetic_stitching_table", new BlockItem(WeaversParadiseBlocks.COSMETIC_STITCHING_TABLE, new Item.Properties()));
     public static final Item DYEING_BARREL = register("dyeing_barrel", new BlockItem(WeaversParadiseBlocks.DYEING_BARREL, new Item.Properties()));
     public static final Item EMPTY_SPOOL = register("empty_spool", new Item(new Item.Properties()));
     public static final Item COTTON_SPOOL = register("cotton_spool", new Item(new Item.Properties()));
@@ -271,6 +284,7 @@ public class WeaversParadiseItems {
 
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.SPINNING_JENNY = () -> SPINNING_JENNY;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.DYEMAKING = () -> DYEMAKING;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_STITCHING_TABLE = () -> COSMETIC_STITCHING_TABLE;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.DYEING_BARREL = () -> DYEING_BARREL;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.EMPTY_SPOOL = () -> EMPTY_SPOOL;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COTTON_SPOOL = () -> COTTON_SPOOL;
@@ -387,6 +401,15 @@ public class WeaversParadiseItems {
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.PLAYER_PLUSHIE_RENAME_TOKEN = () -> PLAYER_PLUSHIE_RENAME_TOKEN;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.DYE_CORE = () -> DYE_CORE;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.BOTTLED_DYE = () -> BOTTLED_DYE;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_HEAD = () -> COSMETIC_HEAD;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_BODY = () -> COSMETIC_BODY;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_LEGS = () -> COSMETIC_LEGS;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_BOOTS = () -> COSMETIC_BOOTS;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_ADDITIONAL_HEAD = () -> COSMETIC_ADDITIONAL_HEAD;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_ADDITIONAL_BODY = () -> COSMETIC_ADDITIONAL_BODY;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_ADDITIONAL_LEGS = () -> COSMETIC_ADDITIONAL_LEGS;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_ADDITIONAL_BOOTS = () -> COSMETIC_ADDITIONAL_BOOTS;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.CUSTOM_ARMOR_COSMETICS = () -> CUSTOM_ARMOR_COSMETICS;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.ASTOLFO_COSMETICS = () -> ASTOLFO_COSMETICS;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.BRIDGET_COSMETICS = () -> BRIDGET_COSMETICS;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.FELIX_COSMETICS = () -> FELIX_COSMETICS;

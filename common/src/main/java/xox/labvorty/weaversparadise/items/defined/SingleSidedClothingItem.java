@@ -10,15 +10,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
-import net.minecraft.world.item.Equipable;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.glfw.GLFW;
 import xox.labvorty.vortylib.items.defined.AdvancedItemOptions;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
+import xox.labvorty.weaversparadise.cinit.WeaversParadiseItems;
 import xox.labvorty.weaversparadise.data.components.ClothingDataMigration;
 import xox.labvorty.weaversparadise.data.components.ClothingSideData;
 import xox.labvorty.weaversparadise.data.components.SingleSidedClothingData;
@@ -130,6 +128,22 @@ public class SingleSidedClothingItem extends Item implements Equipable, Advanced
     @Override
     public void trigger(Screen lastScreen, ItemStack itemStack) {
         Minecraft.getInstance().setScreen(ClothingInfoScreen.forItem(lastScreen, itemStack));
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack itemStack, ItemStack ingredient) {
+        Item material = switch (getMaterial()) {
+            case "cotton" -> WeaversParadiseItems.COTTON_CLOTH.get();
+            case "silk" -> WeaversParadiseItems.SILK_CLOTH.get();
+            case "wool" -> WeaversParadiseItems.WOOL_CLOTH.get();
+            case "denim" -> WeaversParadiseItems.DENIM_CLOTH.get();
+            default -> Items.AIR;
+        };
+
+        return material != Items.AIR
+                && ingredient.is(material)
+                && ingredient.getOrDefault(WeaversParadiseComponents.QUALITY.get(), 0)
+                >= itemStack.getOrDefault(WeaversParadiseComponents.QUALITY.get(), 0);
     }
 
     public String getMaterial() {

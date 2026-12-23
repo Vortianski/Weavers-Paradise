@@ -4,11 +4,13 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
+import xox.labvorty.weaversparadise.data.components.CosmeticPartsData;
 import xox.labvorty.weaversparadise.data.components.DoubleSidedClothingData;
 import xox.labvorty.weaversparadise.data.components.DyeItemData;
 import xox.labvorty.weaversparadise.data.components.SingleSidedClothingData;
@@ -51,7 +53,22 @@ public class WeaversParadiseDataComponents {
                     .build()
     );
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CosmeticPartsData>> COSMETIC_PARTS = DATA_COMPONENTS.register(
+            "cosmetic_parts", () -> DataComponentType.<CosmeticPartsData>builder()
+                    .persistent(CosmeticPartsData.CODEC)
+                    .networkSynchronized(CosmeticPartsData.STREAM_CODEC)
+                    .build()
+    );
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> COSMETIC_SOURCE = DATA_COMPONENTS.register(
+            "cosmetic_source", () -> DataComponentType.<ResourceLocation>builder()
+                    .persistent(ResourceLocation.CODEC)
+                    .networkSynchronized(ResourceLocation.STREAM_CODEC)
+                    .build()
+    );
+
     public static void register(IEventBus modEventBus) {
+        WeaversParadiseComponents.COSMETIC_PARTS = COSMETIC_PARTS;
+        WeaversParadiseComponents.COSMETIC_SOURCE = COSMETIC_SOURCE;
         WeaversParadiseComponents.DYE_USES = DYE_USES;
 
         DATA_COMPONENTS.register(modEventBus);

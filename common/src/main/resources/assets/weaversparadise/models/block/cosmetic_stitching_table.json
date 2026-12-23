@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "weaversparadise:block/cosmetic_stitching_table_bottom",
+    "east": "weaversparadise:block/cosmetic_stitching_table_side",
+    "north": "weaversparadise:block/cosmetic_stitching_table_side",
+    "particle": "weaversparadise:block/cosmetic_stitching_table_side",
+    "south": "weaversparadise:block/cosmetic_stitching_table_side2",
+    "up": "weaversparadise:block/cosmetic_stitching_table_top",
+    "west": "weaversparadise:block/cosmetic_stitching_table_side1"
+  }
+}

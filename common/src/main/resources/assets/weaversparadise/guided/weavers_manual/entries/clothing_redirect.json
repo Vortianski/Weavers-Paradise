@@ -3,7 +3,8 @@
   "category": "getting_started",
   "type": "guided:category",
   "target": "clothing",
-  "icon": "minecraft:iron_block",
+  "background": "pentagon",
+  "icon": "weaversparadise:cotton_cloth",
   "x": 6,
   "y": 0,
   "parents": [

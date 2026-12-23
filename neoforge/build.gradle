@@ -82,7 +82,7 @@ dependencies {
     modImplementation "xox.labvorty.vortylib:vortylib-neoforge:1.3.1"
 
     // Guided
-    modImplementation "xox.labvorty.guided:guided-neoforge:1.2.1"
+    modImplementation "xox.labvorty.guided:guided-neoforge:1.2.2"
 
     // Curios API
     compileOnlyApi "top.theillusivec4.curios:curios-neoforge:$rootProject.curios_version"

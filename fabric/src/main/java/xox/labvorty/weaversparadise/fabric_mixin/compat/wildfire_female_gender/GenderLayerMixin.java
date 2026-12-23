@@ -7,9 +7,11 @@ import com.wildfire.render.GenderLayer;
 import com.wildfire.render.WildfireModelRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
@@ -158,6 +160,11 @@ public class GenderLayerMixin<T extends LivingEntity, M extends HumanoidModel<T>
         WildfireModelRenderer.BreastModelBox armor = left ? weaversparadise$leftClothingBox : weaversparadise$rightClothingBox;
 
         poseStack.pushPose();
+
+        if (livingEntity instanceof AbstractClientPlayer player && player.isModelPartShown(PlayerModelPart.JACKET)) {
+            poseStack.translate(0.0F, 0.0F, -0.015F);
+            poseStack.scale(1.05F, 1.05F, 1.05F);
+        }
 
         poseStack.translate(left ? 0.001F : -0.001F, 0.015F, -0.015F);
         poseStack.scale(1.05F, 1.0F, 1.0F);

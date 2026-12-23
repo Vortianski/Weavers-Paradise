@@ -15,10 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import xox.labvorty.weaversparadise.data.model.*;
 import xox.labvorty.weaversparadise.fabric.gui.screen.ClothcraftingScreen;
-import xox.labvorty.weaversparadise.gui.screen.DyeingBarrelScreen;
-import xox.labvorty.weaversparadise.gui.screen.DyemakingScreen;
-import xox.labvorty.weaversparadise.gui.screen.PlushieSkinScreen;
-import xox.labvorty.weaversparadise.gui.screen.SpinningJennyScreen;
+import xox.labvorty.weaversparadise.gui.screen.*;
 import xox.labvorty.weaversparadise.items.defined.Cape;
 import xox.labvorty.weaversparadise.items.dye.PigmentItem;
 import xox.labvorty.weaversparadise.particles.providers.StarbloomParticleProvider;
@@ -64,6 +61,7 @@ public class WeaversParadiseClient {
         MenuScreens.register(WeaversParadiseMenus.PLUSHIE_SKIN, PlushieSkinScreen::new);
         MenuScreens.register(WeaversParadiseMenus.DYEMAKING, DyemakingScreen::new);
         MenuScreens.register(WeaversParadiseMenus.DYEING_BARREL, DyeingBarrelScreen::new);
+        MenuScreens.register(WeaversParadiseMenus.COSMETIC_STITCHING, CosmeticStitchingScreen::new);
         ColorProviderRegistry.ITEM.register(DyeItemColors::bottledDye, WeaversParadiseItems.BOTTLED_DYE);
         ColorProviderRegistry.ITEM.register(DyeItemColors::chromaticFruit, WeaversParadiseItems.CHROMATIC_BLOOM_FRUIT);
         ColorProviderRegistry.ITEM.register(DyeItemColors::chromaticDust, WeaversParadiseItems.CHROMATIC_DUST);
@@ -72,6 +70,10 @@ public class WeaversParadiseClient {
         registerER();
         registerBER();
         registerBEWLR();
+        BlockRenderLayerMap.INSTANCE.putBlock(
+                WeaversParadiseBlocks.SPINNING_JENNY,
+                RenderType.cutout()
+        );
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})

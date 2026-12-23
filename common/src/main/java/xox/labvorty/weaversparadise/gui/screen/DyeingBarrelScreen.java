@@ -7,6 +7,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -22,10 +23,13 @@ import oshi.util.tuples.Pair;
 import xox.labvorty.weaversparadise.cinit.WeaversParadiseComponents;
 import xox.labvorty.weaversparadise.data.components.ClothingSideData;
 import xox.labvorty.weaversparadise.data.components.SingleSidedClothingData;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticRegistry;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticSlot;
 import xox.labvorty.weaversparadise.data.model.*;
 import xox.labvorty.weaversparadise.data.registries.TextureRegistry;
 import xox.labvorty.weaversparadise.data.registries.utilities.ItemTexture;
 import xox.labvorty.weaversparadise.gui.menu.DyeingBarrelMenu;
+import xox.labvorty.weaversparadise.items.armor.CosmeticPartItem;
 import xox.labvorty.weaversparadise.items.clothing.misc.ChokerItem;
 import xox.labvorty.weaversparadise.items.defined.*;
 import xox.labvorty.weaversparadise.items.misc.BlahajBlockItem;
@@ -120,7 +124,9 @@ public class DyeingBarrelScreen extends AbstractContainerScreen<DyeingBarrelMenu
         PoseStack pose = graphics.pose();
         MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
 
-        if (stack.getItem() instanceof ThighHighs) {
+        if (stack.getItem() instanceof CosmeticPartItem part) {
+            renderCosmeticPart(pose, buffers, stack, part.slot());
+        } else if (stack.getItem() instanceof ThighHighs) {
             ThighHighsModelRenderer.render(buffers, pose, thighHighsModel, stack,
                     previewTransform(48, 87, 0), LightTexture.FULL_BRIGHT, minecraft.player);
         } else if (stack.getItem() instanceof HandWarmers) {
@@ -155,6 +161,29 @@ public class DyeingBarrelScreen extends AbstractContainerScreen<DyeingBarrelMenu
         }
 
         buffers.endBatch();
+    }
+
+    private void renderCosmeticPart(PoseStack pose, MultiBufferSource buffers, ItemStack stack, CosmeticSlot part) {
+        ModelReplacer replacer = CosmeticRegistry.resolvePart(stack, part);
+        if (replacer == null) return;
+
+        HumanoidModel<?> model = part.additional()
+                ? replacer.additionalModelForSlot(part.equipmentSlot(), minecraft.player, playerModel)
+                : replacer.modelForSlot(part.equipmentSlot(), minecraft.player, playerModel);
+
+        pose.pushPose();
+        try {
+            pose.translate(leftPos + 87, topPos + 24, 50);
+            pose.scale(-38, 38, 38);
+            pose.mulPose(Axis.YP.rotationDegrees(-modelYaw));
+            for (ModelReplacer.RenderPass pass : replacer.renderPasses(part.equipmentSlot(), part.additional(),
+                    stack, ItemStack.EMPTY, minecraft.player, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)) {
+                model.renderToBuffer(pose, buffers.getBuffer(pass.renderType()),
+                        pass.data().light(), pass.data().overlay(), pass.data().color());
+            }
+        } finally {
+            pose.popPose();
+        }
     }
 
     private RenderingData previewTransform(float scale, int x, int y) {

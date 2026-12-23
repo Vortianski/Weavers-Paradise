@@ -11,6 +11,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import xox.labvorty.weaversparadise.WeaversParadiseMod;
 import xox.labvorty.weaversparadise.compat.weaversparadise.MigrationHelper;
+import xox.labvorty.weaversparadise.data.cosmetic.CosmeticSlot;
+import xox.labvorty.weaversparadise.items.armor.CosmeticPartItem;
+import xox.labvorty.weaversparadise.items.armor.CustomCosmeticItem;
 import xox.labvorty.weaversparadise.items.armor.RegistryCosmeticItem;
 import xox.labvorty.weaversparadise.items.clothing.cap.CapItem;
 import xox.labvorty.weaversparadise.items.clothing.cape.CottonCapeItem;
@@ -169,12 +172,12 @@ public class WeaversParadiseItems {
     public static final DeferredHolder<Item, Item> BUTTON = ITEMS.register("button", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> LEATHER_STRIPS = ITEMS.register("leather_strips", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> KOZINAKI = ITEMS.register("gozinaki", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(3.0f).build())));
-    public static final DeferredHolder<Item, Item> BELL = ITEMS.register("bell", () -> new ChokerAccessoryItem());
-    public static final DeferredHolder<Item, Item> RING = ITEMS.register("ring", () -> new ChokerAccessoryItem());
-    public static final DeferredHolder<Item, Item> CAT_RING = ITEMS.register("cat_ring", () -> new ChokerAccessoryItem());
-    public static final DeferredHolder<Item, Item> HEART = ITEMS.register("heart", () -> new ChokerAccessoryItem());
-    public static final DeferredHolder<Item, Item> PLATE = ITEMS.register("plate", () -> new ChokerAccessoryItem());
-    public static final DeferredHolder<Item, Item> FISH = ITEMS.register("fish", () -> new ChokerAccessoryItem());
+    public static final DeferredHolder<Item, Item> BELL = ITEMS.register("bell", ChokerAccessoryItem::new);
+    public static final DeferredHolder<Item, Item> RING = ITEMS.register("ring", ChokerAccessoryItem::new);
+    public static final DeferredHolder<Item, Item> CAT_RING = ITEMS.register("cat_ring", ChokerAccessoryItem::new);
+    public static final DeferredHolder<Item, Item> HEART = ITEMS.register("heart", ChokerAccessoryItem::new);
+    public static final DeferredHolder<Item, Item> PLATE = ITEMS.register("plate", ChokerAccessoryItem::new);
+    public static final DeferredHolder<Item, Item> FISH = ITEMS.register("fish", ChokerAccessoryItem::new);
 
     public static final DeferredHolder<Item, Item> LEATHER_GLOVES = ITEMS.register("leather_gloves", () -> new LeatherGlovesItem());
     public static final DeferredHolder<Item, Item> PLAYER_PLUSHIE = ITEMS.register("player_plushie", () -> new PlushieItem(WeaversParadiseBlocks.PLUSHIE.get()));
@@ -184,6 +187,15 @@ public class WeaversParadiseItems {
     public static final DeferredHolder<Item, Item> BOTTLED_DYE = ITEMS.register("bottled_dye", BottledDyeItem::new);
 
     // Model Replacers
+    public static final DeferredHolder<Item, Item> COSMETIC_HEAD = ITEMS.register("cosmetic_head", () -> new CosmeticPartItem(CosmeticSlot.HEAD));
+    public static final DeferredHolder<Item, Item> COSMETIC_BODY = ITEMS.register("cosmetic_body", () -> new CosmeticPartItem(CosmeticSlot.BODY));
+    public static final DeferredHolder<Item, Item> COSMETIC_LEGS = ITEMS.register("cosmetic_legs", () -> new CosmeticPartItem(CosmeticSlot.LEGS));
+    public static final DeferredHolder<Item, Item> COSMETIC_BOOTS = ITEMS.register("cosmetic_boots", () -> new CosmeticPartItem(CosmeticSlot.BOOTS));
+    public static final DeferredHolder<Item, Item> COSMETIC_ADDITIONAL_HEAD = ITEMS.register("cosmetic_additional_head", () -> new CosmeticPartItem(CosmeticSlot.ADDITIONAL_HEAD));
+    public static final DeferredHolder<Item, Item> COSMETIC_ADDITIONAL_BODY = ITEMS.register("cosmetic_additional_body", () -> new CosmeticPartItem(CosmeticSlot.ADDITIONAL_BODY));
+    public static final DeferredHolder<Item, Item> COSMETIC_ADDITIONAL_LEGS = ITEMS.register("cosmetic_additional_legs", () -> new CosmeticPartItem(CosmeticSlot.ADDITIONAL_LEGS));
+    public static final DeferredHolder<Item, Item> COSMETIC_ADDITIONAL_BOOTS = ITEMS.register("cosmetic_additional_boots", () -> new CosmeticPartItem(CosmeticSlot.ADDITIONAL_BOOTS));
+    public static final DeferredHolder<Item, Item> CUSTOM_ARMOR_COSMETICS = ITEMS.register("custom_armor_cosmetics", CustomCosmeticItem::new);
     public static final DeferredHolder<Item, Item> ASTOLFO_COSMETICS = ITEMS.register("astolfo_cosmetics", () -> new RegistryCosmeticItem(ResourceLocation.fromNamespaceAndPath(WeaversParadiseMod.MOD_ID, "astolfo")));
     public static final DeferredHolder<Item, Item> BRIDGET_COSMETICS = ITEMS.register("bridget_cosmetics", () -> new RegistryCosmeticItem(ResourceLocation.fromNamespaceAndPath(WeaversParadiseMod.MOD_ID, "bridget")));
     public static final DeferredHolder<Item, Item> FELIX_COSMETICS = ITEMS.register("felix_cosmetics", () -> new RegistryCosmeticItem(ResourceLocation.fromNamespaceAndPath(WeaversParadiseMod.MOD_ID, "felix")));
@@ -237,6 +249,7 @@ public class WeaversParadiseItems {
 
     public static final DeferredHolder<Item, Item> SPINNING_JENNY = ITEMS.register("spinning_jenny", () -> new BlockItem(WeaversParadiseBlocks.SPINNING_JENNY.get(), new Item.Properties()));
     public static final DeferredHolder<Item, Item> DYEMAKING = ITEMS.register("dyemaking_block", () -> new BlockItem(WeaversParadiseBlocks.DYEMAKING.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, Item> COSMETIC_STITCHING_TABLE = ITEMS.register("cosmetic_stitching_table", () -> new BlockItem(WeaversParadiseBlocks.COSMETIC_STITCHING_TABLE.get(), new Item.Properties()));
     public static final DeferredHolder<Item, Item> DYEING_BARREL = ITEMS.register("dyeing_barrel", () -> new BlockItem(WeaversParadiseBlocks.DYEING_BARREL.get(), new Item.Properties()));
     public static final DeferredHolder<Item, Item> EMPTY_SPOOL = ITEMS.register("empty_spool", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> COTTON_SPOOL = ITEMS.register("cotton_spool", () -> new Item(new Item.Properties()));
@@ -247,7 +260,7 @@ public class WeaversParadiseItems {
     public static final DeferredHolder<Item, Item> COTTON_BOLL = ITEMS.register("cotton_boll", CottonBollItem::new);
     public static final DeferredHolder<Item, Item> MORTAR_AND_PESTLE = ITEMS.register("mortar_and_pestle", MortarAndPestleItem::new);
     public static final DeferredHolder<Item, Item> PESTLE = ITEMS.register("pestle", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> PURE_DYE = ITEMS.register("pure_dye", () -> new PigmentItem());
+    public static final DeferredHolder<Item, Item> PURE_DYE = ITEMS.register("pure_dye", PigmentItem::new);
     public static final DeferredHolder<Item, Item> BASE_STENCIL = ITEMS.register("base_stencil", () -> new StencilItem("default"));
     public static final DeferredHolder<Item, Item> HALF_STENCIL = ITEMS.register("half_stencil", () -> new StencilItem("half"));
     public static final DeferredHolder<Item, Item> CHECKERS_STENCIL = ITEMS.register("checkers_stencil", () -> new StencilItem("checkers"));
@@ -261,13 +274,14 @@ public class WeaversParadiseItems {
     public static final DeferredHolder<Item, Item> DIRT_STENCIL = ITEMS.register("dirt_stencil", () -> new StencilItem("dirt"));
     public static final DeferredHolder<Item, Item> FLOWER_STENCIL = ITEMS.register("flower_stencil", () -> new StencilItem("flowers"));
     public static final DeferredHolder<Item, Item> CREEPER_STENCIL = ITEMS.register("creeper_stencil", () -> new StencilItem("creeper"));
-    public static final DeferredHolder<Item, Item> ARMOR_LOOTBOX = ITEMS.register("armor_lootbox", () -> new ArmorLootboxItemNeoForge());
+    public static final DeferredHolder<Item, Item> ARMOR_LOOTBOX = ITEMS.register("armor_lootbox", ArmorLootboxItemNeoForge::new);
 
     public static void register(IEventBus modEventBus) {
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.CLOTHCRAFTING = CLOTHCRAFTING;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.WEAVERS_SHEARS = WEAVERS_SHEARS;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.SPINNING_JENNY = SPINNING_JENNY;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.DYEMAKING = DYEMAKING;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_STITCHING_TABLE = COSMETIC_STITCHING_TABLE;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.DYEING_BARREL = DYEING_BARREL;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.EMPTY_SPOOL = EMPTY_SPOOL;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COTTON_SPOOL = COTTON_SPOOL;
@@ -391,6 +405,15 @@ public class WeaversParadiseItems {
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.PLAYER_PLUSHIE_RENAME_TOKEN = PLAYER_PLUSHIE_RENAME_TOKEN;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.DYE_CORE = DYE_CORE;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.BOTTLED_DYE = BOTTLED_DYE;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_HEAD = COSMETIC_HEAD;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_BODY = COSMETIC_BODY;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_LEGS = COSMETIC_LEGS;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_BOOTS = COSMETIC_BOOTS;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_ADDITIONAL_HEAD = COSMETIC_ADDITIONAL_HEAD;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_ADDITIONAL_BODY = COSMETIC_ADDITIONAL_BODY;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_ADDITIONAL_LEGS = COSMETIC_ADDITIONAL_LEGS;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.COSMETIC_ADDITIONAL_BOOTS = COSMETIC_ADDITIONAL_BOOTS;
+        xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.CUSTOM_ARMOR_COSMETICS = CUSTOM_ARMOR_COSMETICS;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.ASTOLFO_COSMETICS = ASTOLFO_COSMETICS;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.BRIDGET_COSMETICS = BRIDGET_COSMETICS;
         xox.labvorty.weaversparadise.cinit.WeaversParadiseItems.FELIX_COSMETICS = FELIX_COSMETICS;

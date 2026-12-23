@@ -1,0 +1,75 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "weaversparadise:item/custom_armor_cosmetics",
+    "layer1": "weaversparadise:item/cosmetic_badge_boots"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.0625
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/astolfo"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.125
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/bridget"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.1875
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/felix"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.25
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/griffith"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.3125
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/niko"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.375
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/gabriel"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.4375
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/giselle"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.625
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/gaster"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.6875
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/ralsei"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.75
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/minos_prime"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.8125
+      },
+      "model": "weaversparadise:item/cosmetic_parts/boots/jaya_utomo"
+    }
+  ]
+}

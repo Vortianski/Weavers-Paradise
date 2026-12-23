@@ -1,0 +1,87 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "weaversparadise:item/custom_armor_cosmetics",
+    "layer1": "weaversparadise:item/cosmetic_badge_body"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.0625
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/astolfo"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.125
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/bridget"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.1875
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/felix"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.25
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/griffith"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.3125
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/niko"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.375
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/gabriel"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.4375
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/giselle"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.5
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/mikkela"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.5625
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/expie"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.625
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/gaster"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.6875
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/ralsei"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.75
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/minos_prime"
+    },
+    {
+      "predicate": {
+        "weaversparadise:cosmetic_source": 0.8125
+      },
+      "model": "weaversparadise:item/cosmetic_parts/body/jaya_utomo"
+    }
+  ]
+}

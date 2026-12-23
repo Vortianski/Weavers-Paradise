@@ -106,6 +106,15 @@ public class WeaversParadiseItems {
     public static Supplier<Item> PLAYER_PLUSHIE_RENAME_TOKEN;
 
     // Model Replacers
+    public static Supplier<Item> COSMETIC_HEAD;
+    public static Supplier<Item> COSMETIC_BODY;
+    public static Supplier<Item> COSMETIC_LEGS;
+    public static Supplier<Item> COSMETIC_BOOTS;
+    public static Supplier<Item> COSMETIC_ADDITIONAL_HEAD;
+    public static Supplier<Item> COSMETIC_ADDITIONAL_BODY;
+    public static Supplier<Item> COSMETIC_ADDITIONAL_LEGS;
+    public static Supplier<Item> COSMETIC_ADDITIONAL_BOOTS;
+    public static Supplier<Item> CUSTOM_ARMOR_COSMETICS;
     public static Supplier<Item> ASTOLFO_COSMETICS;
     public static Supplier<Item> BRIDGET_COSMETICS;
     public static Supplier<Item> FELIX_COSMETICS;
@@ -150,6 +159,7 @@ public class WeaversParadiseItems {
     public static Supplier<Item> SPINNING_JENNY;
     public static Supplier<Item> DYEMAKING;
     public static Supplier<Item> DYEING_BARREL;
+    public static Supplier<Item> COSMETIC_STITCHING_TABLE;
     public static Supplier<Item> EMPTY_SPOOL;
     public static Supplier<Item> COTTON_SPOOL;
     public static Supplier<Item> WOOL_SPOOL;
